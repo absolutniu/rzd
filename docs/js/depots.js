@@ -5,11 +5,16 @@ const depState = { model: null, railways: new Set(), holdings: new Set(), repair
 const PLANNED = new Set(["RT001", "RT002"]); // деповской / капитальный; остальные (ТР-1..3) — текущий ремонт
 
 /* депо, которые ремонтируют модель: прямая авторизация на модель, иначе — компетенция по типу/роду */
+// Где ремонтировать модель. Решает столбец «Ремонт по авторизации» листа «11. ID вагоны_общ» (requiresAuth):
+//   «да»  — только связка депо–модель с листа «38. Депо_Авторизац» (вагоны 25 тс); нет авторизаций — 0 депо;
+//   «нет» — по компетенциям депо (лист «37. Депо_Компетенц») для типа и рода вагона.
 function depotsForVagon(v) {
   const depots = new Map();
   const add = (id, rt) => { if (!depots.has(id)) depots.set(id, new Set()); depots.get(id).add(rt); };
-  const direct = DATA.depotAuthorizations.filter(a => a.vagon_id === v.id);
-  if (direct.length) { direct.forEach(a => add(a.depot_id, a.repair_type_id)); return { mode: "direct", depots }; }
+  if (v.requiresAuth) {
+    DATA.depotAuthorizations.filter(a => a.vagon_id === v.id).forEach(a => add(a.depot_id, a.repair_type_id));
+    return { mode: "direct", depots };
+  }
   DATA.depotCompetencies.forEach(c => {
     if (c.vagon_type_id !== v.typeId) return;
     if (c.vagon_kind_id && c.vagon_kind_id !== v.kindId) return;
@@ -350,7 +355,7 @@ function renderDepots() {
           <label class="field-label" for="si-depmodel">Модель вагона</label>
           ${v ? `<div style="margin-bottom:8px">${chipHTML(v.model, "depState.model=null; nav('#/depots')")}</div>` : ""}
           ${suggestInputHTML("depmodel", "например, 12-196-02")}
-          ${v ? `<p class="caption" style="font-size:12px;margin-top:10px">${depotsForVagon(v).mode === "direct" ? "Депо, авторизованные на ремонт этой модели." : `Депо с компетенцией по роду «${esc(kindName(v) || TYPE_META[v.typeId].name)}».`} <a href="#/vagon/${v.id}">Карточка модели</a></p>` : ""}
+          ${v ? `<p class="caption" style="font-size:12px;margin-top:10px">${depotsForVagon(v).mode === "direct" ? (depotsForVagon(v).depots.size ? "Депо, авторизованные на ремонт этой модели." : "Модель ремонтируется по авторизации — авторизованных депо пока нет.") : `Депо с компетенцией по роду «${esc(kindName(v) || TYPE_META[v.typeId].name)}».`} <a href="#/vagon/${v.id}">Карточка модели</a></p>` : ""}
         </div>
         ${appliedBox ? `<div class="applied-left">${appliedBox}</div>` : ""}
       </aside>

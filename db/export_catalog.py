@@ -95,7 +95,7 @@ def main():
 
     manufacturers = rows("""
         SELECT id, parent_id, full_name, short_name, country, region, city, enterprise_type,
-               produces_25tf_vagons, website, telegram_1, telegram_2, telegram_3
+               produces_25tf_vagons, website, telegram_1, telegram_2, telegram_3, stamp_number
         FROM manufacturers
     """)
     mfr_cap = {r["manufacturer_id"]: r for r in rows("SELECT * FROM manufacturer_capacity")}
@@ -223,7 +223,8 @@ def main():
     illustrations = json.loads(ILLUSTRATIONS.read_text(encoding="utf-8")) if ILLUSTRATIONS.exists() else {}
     for v in rows("""
         SELECT id, vagon_type_id, vagon_kind_id, model, model_note, manufacturer_id, kd_number,
-               accounting_specialization, europallet_count, requires_authorization, axle_load_25
+               accounting_specialization, europallet_count, requires_authorization, axle_load_25,
+               smgr_code, tu_number
         FROM vagons ORDER BY id
     """):
         table, specs = specs_by_vagon.get(v["id"], (None, {}))
@@ -238,6 +239,8 @@ def main():
             "modelNote": v["model_note"],
             "mfrId": v["manufacturer_id"],
             "kdNumber": v["kd_number"],
+            "tuNumber": v["tu_number"],
+            "smgrCode": v["smgr_code"],
             "specialization": v["accounting_specialization"],
             "europallets": v["europallet_count"],
             "requiresAuth": v["requires_authorization"] == "да",

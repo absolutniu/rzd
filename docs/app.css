@@ -283,6 +283,12 @@ footer.foot .wrap { padding-top: 22px; padding-bottom: 32px; display: flex; gap:
 .axle-badge b { font-size: 14px; font-weight: 800; }
 .axle-line { display: inline-flex; align-items: center; gap: 10px; color: var(--ok); font-weight: 700; font-size: 14px; }
 .axle-line .axle-badge { padding: 2px 7px; }
+.axle-badge.lg { padding: 6px 14px; border-radius: 10px; }
+.axle-badge.lg small { font-size: 12.5px; }
+.axle-badge.lg b { font-size: 21px; }
+.vhero-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.vhero-foot .smgr-btn { margin-left: auto; }
+table.grid-table td.stamp { white-space: nowrap; color: var(--ink-soft); }
 
 /* выпадающие кнопки сортировки/фильтров (как в макетах) */
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; }

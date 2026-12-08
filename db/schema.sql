@@ -43,6 +43,7 @@ CREATE TABLE manufacturer_departments ( -- ВСЗ_Подраздел конт (�
 CREATE TABLE manufacturers ( -- ID вагоностр. произ (+ иерархия из ВСЗ_Структур -> parent_id)
   id                    TEXT PRIMARY KEY,  -- M100
   parent_id             TEXT REFERENCES manufacturers(id),  -- головное предприятие (если это филиал)
+  stamp_number          TEXT,  -- номер клейма предприятия (с основы 12.2026)
   full_name             TEXT NOT NULL,
   short_name            TEXT,
   country               TEXT,
@@ -95,10 +96,12 @@ CREATE TABLE vagons ( -- ID вагоны_общ
   id                          TEXT PRIMARY KEY,  -- W001
   vagon_type_id               TEXT NOT NULL REFERENCES vagon_types(id),
   vagon_kind_id                TEXT REFERENCES vagon_kinds(id),
+  smgr_code                    TEXT,  -- код модели по Справочнику моделей грузовых вагонов (СМГР), с основы 12.2026
   model                        TEXT,
   model_note                   TEXT,
   manufacturer_id              TEXT REFERENCES manufacturers(id),
   kd_number                    TEXT,  -- номер конструкторской документации
+  tu_number                    TEXT,  -- номер технических условий (ТУ), с основы 12.2026
   accounting_specialization    TEXT,
   europallet_count              INTEGER,
   requires_authorization       TEXT,  -- да/нет («Ремонт по авторизации»)

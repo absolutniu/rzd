@@ -1,0 +1,1147 @@
+[
+ {
+  "file": "poluvagon_altaivagon.jpg",
+  "illustration": "illustration/poluvagon_altaivagon.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "Алтайвагон",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны Алтайвагон 12-2153-01.jpg",
+  "sourceVagonId": "W007",
+  "vagonIds": [
+   "W006",
+   "W007",
+   "W008",
+   "W009",
+   "W027"
+  ],
+  "palette": {
+   "body": "#9f9f9b",
+   "accent": "#c9b131",
+   "dark": "#1f1e20"
+  }
+ },
+ {
+  "file": "poluvagon_altaivagon-bvsz.jpg",
+  "illustration": "illustration/poluvagon_altaivagon-bvsz.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "Алтайвагон-БВСЗ",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны БВРЗ 12-9780-01.jpg",
+  "sourceVagonId": "W028",
+  "vagonIds": [
+   "W010",
+   "W026",
+   "W028"
+  ],
+  "palette": {
+   "body": "#48aa5d",
+   "accent": "#1b4f22",
+   "dark": "#1f201f"
+  }
+ },
+ {
+  "file": "poluvagon_zmk.jpg",
+  "illustration": "illustration/poluvagon_zmk.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "ЗМК",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны ЗМК 12-9837.jpg",
+  "sourceVagonId": "W029",
+  "vagonIds": [
+   "W021",
+   "W029",
+   "W030"
+  ],
+  "palette": {
+   "body": "#2e8d70",
+   "accent": "#1e5646",
+   "dark": "#181b1f"
+  }
+ },
+ {
+  "file": "poluvagon_zsk-kuban.jpg",
+  "illustration": "illustration/poluvagon_zsk-kuban.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "ЗСК Кубань",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны ЗСК 12-3235.jpg",
+  "sourceVagonId": "W012",
+  "vagonIds": [
+   "W012"
+  ],
+  "palette": {
+   "body": "#7b4a4d",
+   "accent": "#433846",
+   "dark": "#212028"
+  }
+ },
+ {
+  "file": "poluvagon_kavaz.jpg",
+  "illustration": "illustration/poluvagon_kavaz.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "КАВАЗ",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны КАВАЗ 12-1303-01.jpg",
+  "sourceVagonId": "W005",
+  "vagonIds": [
+   "W005"
+  ],
+  "palette": {
+   "body": "#e33947",
+   "accent": "#700c13",
+   "dark": "#1a171c"
+  }
+ },
+ {
+  "file": "poluvagon_npk-ovk.jpg",
+  "illustration": "illustration/poluvagon_npk-ovk.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "НПК ОВК",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны ОВК 12-6745.jpg",
+  "sourceVagonId": "W017",
+  "vagonIds": [
+   "W016",
+   "W017",
+   "W019",
+   "W020",
+   "W031",
+   "W032"
+  ],
+  "palette": {
+   "body": "#546c85",
+   "accent": "#1a2d4d",
+   "dark": "#1f1d1d"
+  }
+ },
+ {
+  "file": "poluvagon_npk-uvz.jpg",
+  "illustration": "illustration/poluvagon_npk-uvz.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "НПК УВЗ",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны Уралвагонзавод 12-132.jpg",
+  "sourceVagonId": "W001",
+  "vagonIds": [
+   "W001",
+   "W002",
+   "W013",
+   "W014",
+   "W015"
+  ],
+  "palette": {
+   "body": "#6e6e79",
+   "accent": "#e77432",
+   "dark": "#1f1e1f"
+  }
+ },
+ {
+  "file": "poluvagon_ntr.jpg",
+  "illustration": "illustration/poluvagon_ntr.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "НТР",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны НовоТехРейл 12-6760.jpg",
+  "sourceVagonId": "W018",
+  "vagonIds": [
+   "W018"
+  ],
+  "palette": {
+   "body": "#1f7d96",
+   "accent": "#10485a",
+   "dark": "#1a2027"
+  }
+ },
+ {
+  "file": "poluvagon_rvrz.jpg",
+  "illustration": "illustration/poluvagon_rvrz.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "РВРЗ",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны Рославльский 12-9766.jpg",
+  "sourceVagonId": "W023",
+  "vagonIds": [
+   "W023",
+   "W025"
+  ],
+  "palette": {
+   "body": "#085539",
+   "accent": "#d6b234",
+   "dark": "#1c1d1b"
+  }
+ },
+ {
+  "file": "poluvagon_rm-reil.jpg",
+  "illustration": "illustration/poluvagon_rm-reil.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "РМ Рейл",
+  "shape": "gondola",
+  "sourcePhoto": "Прочие RM Rail 12-1293-03.jpg",
+  "sourceVagonId": "W242",
+  "vagonIds": [
+   "W003",
+   "W004",
+   "W011",
+   "W242"
+  ],
+  "palette": {
+   "body": "#9d9d9d",
+   "accent": "#616161",
+   "dark": "#2c2b2d"
+  }
+ },
+ {
+  "file": "poluvagon_rt-novye-gorizonty.jpg",
+  "illustration": "illustration/poluvagon_rt-novye-gorizonty.jpg",
+  "typeId": "T001",
+  "type": "Полувагон",
+  "mfr": "РТ-Новые Горизонты",
+  "shape": "gondola",
+  "sourcePhoto": "Полувагоны Стахановский 12-9046.jpg",
+  "sourceVagonId": "W022",
+  "vagonIds": [
+   "W022"
+  ],
+  "palette": {
+   "body": "#0993c7",
+   "accent": "#0b5079",
+   "dark": "#222126"
+  }
+ },
+ {
+  "file": "tsisterna_altaivagon.jpg",
+  "illustration": "illustration/tsisterna_altaivagon.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "Алтайвагон",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны Алтайвагон 15-9872.jpg",
+  "sourceVagonId": "W061",
+  "vagonIds": [
+   "W041",
+   "W043",
+   "W061",
+   "W082",
+   "W101"
+  ],
+  "palette": {
+   "body": "#dae0e0",
+   "accent": "#ce3540",
+   "dark": "#17171d"
+  }
+ },
+ {
+  "file": "tsisterna_altaivagon-bvsz.jpg",
+  "illustration": "illustration/tsisterna_altaivagon-bvsz.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "Алтайвагон-БВСЗ",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны БВРЗ 15-2167-01.jpg",
+  "sourceVagonId": "W042",
+  "vagonIds": [
+   "W042",
+   "W062",
+   "W102"
+  ],
+  "palette": {
+   "body": "#e4dfdb",
+   "accent": "#8d8a87",
+   "dark": "#1d1d22"
+  }
+ },
+ {
+  "file": "tsisterna_zmk.jpg",
+  "illustration": "illustration/tsisterna_zmk.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "ЗМК",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны ЗМК 15-3208-01_neft.jpg",
+  "sourceVagonId": "W046",
+  "vagonIds": [
+   "W045",
+   "W046",
+   "W081",
+   "W104",
+   "W105"
+  ],
+  "palette": {
+   "body": "#d5deeb",
+   "accent": "#464e56",
+   "dark": "#1a1b1e"
+  }
+ },
+ {
+  "file": "tsisterna_npk-ovk.jpg",
+  "illustration": "illustration/tsisterna_npk-ovk.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "НПК ОВК",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны ОВК 15-6900-04.jpg",
+  "sourceVagonId": "W106",
+  "vagonIds": [
+   "W035",
+   "W054",
+   "W059",
+   "W060",
+   "W088",
+   "W089",
+   "W090",
+   "W091",
+   "W092",
+   "W093",
+   "W094",
+   "W095",
+   "W096",
+   "W106",
+   "W107"
+  ],
+  "palette": {
+   "body": "#dedbd6",
+   "accent": "#be3c34",
+   "dark": "#212325"
+  }
+ },
+ {
+  "file": "tsisterna_npk-uvz.jpg",
+  "illustration": "illustration/tsisterna_npk-uvz.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "НПК УВЗ",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны УВЗ 15-157-02.jpg",
+  "sourceVagonId": "W066",
+  "vagonIds": [
+   "W033",
+   "W034",
+   "W050",
+   "W055",
+   "W063",
+   "W064",
+   "W065",
+   "W066",
+   "W083",
+   "W084",
+   "W085",
+   "W086",
+   "W087",
+   "W097"
+  ],
+  "palette": {
+   "body": "#282a26",
+   "accent": "#dfd903",
+   "dark": "#1b1a19"
+  }
+ },
+ {
+  "file": "tsisterna_ntr.jpg",
+  "illustration": "illustration/tsisterna_ntr.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "НТР",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны НТР 15-6758.jpg",
+  "sourceVagonId": "W058",
+  "vagonIds": [
+   "W048",
+   "W049",
+   "W058"
+  ],
+  "palette": {
+   "body": "#babdbe",
+   "accent": "#cc1a24",
+   "dark": "#19191f"
+  }
+ },
+ {
+  "file": "tsisterna_rvrz.jpg",
+  "illustration": "illustration/tsisterna_rvrz.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "РВРЗ",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны РВРЗ 15-3202.jpg",
+  "sourceVagonId": "W103",
+  "vagonIds": [
+   "W051",
+   "W103"
+  ],
+  "palette": {
+   "body": "#ccd0d1",
+   "accent": "#095d67",
+   "dark": "#1b1a1a"
+  }
+ },
+ {
+  "file": "tsisterna_rm-reil.jpg",
+  "illustration": "illustration/tsisterna_rm-reil.jpg",
+  "typeId": "T002",
+  "type": "Цистерна",
+  "mfr": "РМ Рейл",
+  "shape": "tank",
+  "sourcePhoto": "Цистерны RM Rail 15-1271.jpg",
+  "sourceVagonId": "W038",
+  "vagonIds": [
+   "W036",
+   "W037",
+   "W038",
+   "W039",
+   "W047",
+   "W056",
+   "W057",
+   "W067",
+   "W068",
+   "W069",
+   "W070",
+   "W071",
+   "W072",
+   "W073",
+   "W074",
+   "W075",
+   "W076",
+   "W077",
+   "W078",
+   "W079",
+   "W080",
+   "W098",
+   "W099",
+   "W100"
+  ],
+  "palette": {
+   "body": "#94989f",
+   "accent": "#6c2021",
+   "dark": "#282729"
+  }
+ },
+ {
+  "file": "khopper_altaivagon.jpg",
+  "illustration": "illustration/khopper_altaivagon.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "Алтайвагон",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы Алтайвагон 19-2168.jpg",
+  "sourceVagonId": "W113",
+  "vagonIds": [
+   "W112",
+   "W113",
+   "W131"
+  ],
+  "palette": {
+   "body": "#8f9395",
+   "accent": "#cba740",
+   "dark": "#1e1d1f"
+  }
+ },
+ {
+  "file": "khopper_altaivagon-bvsz.jpg",
+  "illustration": "illustration/khopper_altaivagon-bvsz.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "Алтайвагон-БВСЗ",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы БВРЗ 9950.jpg",
+  "sourceVagonId": "W124",
+  "vagonIds": [
+   "W120",
+   "W124",
+   "W143"
+  ],
+  "palette": {
+   "body": "#2e6db3",
+   "accent": "#0c2e69",
+   "dark": "#181b21"
+  }
+ },
+ {
+  "file": "khopper_zmk.jpg",
+  "illustration": "illustration/khopper_zmk.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "ЗМК",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы ЗМК 19-6870.jpg",
+  "sourceVagonId": "W116",
+  "vagonIds": [
+   "W115",
+   "W116",
+   "W136"
+  ],
+  "palette": {
+   "body": "#1ba55a",
+   "accent": "#185c3a",
+   "dark": "#201d1c"
+  }
+ },
+ {
+  "file": "khopper_kavaz.jpg",
+  "illustration": "illustration/khopper_kavaz.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "КАВАЗ",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы Каваз 19-9838-01.jpg",
+  "sourceVagonId": "W149",
+  "vagonIds": [
+   "W114",
+   "W149"
+  ],
+  "palette": {
+   "body": "#e54332",
+   "accent": "#991c11",
+   "dark": "#181619"
+  }
+ },
+ {
+  "file": "khopper_npk-ovk.jpg",
+  "illustration": "illustration/khopper_npk-ovk.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "НПК ОВК",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы ОВК 19-6978-01.jpg",
+  "sourceVagonId": "W139",
+  "vagonIds": [
+   "W117",
+   "W118",
+   "W119",
+   "W121",
+   "W123",
+   "W139",
+   "W140",
+   "W141",
+   "W142",
+   "W147",
+   "W148"
+  ],
+  "palette": {
+   "body": "#53748c",
+   "accent": "#59161f",
+   "dark": "#18171a"
+  }
+ },
+ {
+  "file": "khopper_npk-uvz.jpg",
+  "illustration": "illustration/khopper_npk-uvz.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "НПК УВЗ",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы УВЗ 19-5153-01.jpg",
+  "sourceVagonId": "W133",
+  "vagonIds": [
+   "W132",
+   "W133",
+   "W134",
+   "W246"
+  ],
+  "palette": {
+   "body": "#555558",
+   "accent": "#dd4823",
+   "dark": "#212023"
+  }
+ },
+ {
+  "file": "khopper_rm-reil.jpg",
+  "illustration": "illustration/khopper_rm-reil.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "РМ Рейл",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы RM Rail 19-1298.jpg",
+  "sourceVagonId": "W111",
+  "vagonIds": [
+   "W110",
+   "W111",
+   "W122",
+   "W127",
+   "W128",
+   "W129",
+   "W130",
+   "W144",
+   "W145",
+   "W146",
+   "W245"
+  ],
+  "palette": {
+   "body": "#dfdbcf",
+   "accent": "#a72f2c",
+   "dark": "#2a2728"
+  }
+ },
+ {
+  "file": "khopper_rt-novye-gorizonty.jpg",
+  "illustration": "illustration/khopper_rt-novye-gorizonty.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "РТ-Новые Горизонты",
+  "shape": "hopper",
+  "sourcePhoto": "Хопперы РТ-Новые горизонты 19-970-01.jpg",
+  "sourceVagonId": "W109",
+  "vagonIds": [
+   "W108",
+   "W109",
+   "W125"
+  ],
+  "palette": {
+   "body": "#2d4c3a",
+   "accent": "#65130f",
+   "dark": "#1d1e1f"
+  }
+ },
+ {
+  "file": "khopper_sinara-tm.jpg",
+  "illustration": "illustration/khopper_sinara-tm.jpg",
+  "typeId": "T003",
+  "type": "Хоппер",
+  "mfr": "Синара-ТМ",
+  "shape": "hopper",
+  "sourcePhoto": "Прочие Синара Трансмаш ВПМ-770.jpg",
+  "sourceVagonId": "W248",
+  "vagonIds": [
+   "W248",
+   "W249",
+   "W250"
+  ],
+  "palette": {
+   "body": "#deaa15",
+   "accent": "#96742a",
+   "dark": "#1a1719"
+  }
+ },
+ {
+  "file": "platforma_altaivagon.jpg",
+  "illustration": "illustration/platforma_altaivagon.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "Алтайвагон",
+  "shape": "platform",
+  "sourcePhoto": "Платформы Алтайвагон 13-2162-01.jpg",
+  "sourceVagonId": "W162",
+  "vagonIds": [
+   "W159",
+   "W160",
+   "W161",
+   "W162",
+   "W163",
+   "W182",
+   "W192",
+   "W193"
+  ],
+  "palette": {
+   "body": "#36373b",
+   "accent": "#cdaa43",
+   "dark": "#2d2c30"
+  }
+ },
+ {
+  "file": "platforma_altaivagon-bvsz.jpg",
+  "illustration": "illustration/platforma_altaivagon-bvsz.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "Алтайвагон-БВСЗ",
+  "shape": "platform",
+  "sourcePhoto": "Платформы БВРЗ 13-644.jpg",
+  "sourceVagonId": "W151",
+  "vagonIds": [
+   "W151"
+  ],
+  "palette": {
+   "body": "#829683",
+   "accent": "#d37554",
+   "dark": "#282328"
+  }
+ },
+ {
+  "file": "platforma_zmk.jpg",
+  "illustration": "illustration/platforma_zmk.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "ЗМК",
+  "shape": "platform",
+  "sourcePhoto": "Платформы ЗМК 13-1167.jpg",
+  "sourceVagonId": "W206",
+  "vagonIds": [
+   "W164",
+   "W178",
+   "W188",
+   "W198",
+   "W202",
+   "W203",
+   "W206",
+   "W208"
+  ],
+  "palette": {
+   "body": "#3b8d41",
+   "accent": "#1b481f",
+   "dark": "#1e1f26"
+  }
+ },
+ {
+  "file": "platforma_kavaz.jpg",
+  "illustration": "illustration/platforma_kavaz.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "КАВАЗ",
+  "shape": "platform",
+  "sourcePhoto": "Платформы Каваз 13-9781.jpg",
+  "sourceVagonId": "W177",
+  "vagonIds": [
+   "W177"
+  ],
+  "palette": {
+   "body": "#404243",
+   "accent": "#bd8342",
+   "dark": "#222224"
+  }
+ },
+ {
+  "file": "platforma_npk-ovk.jpg",
+  "illustration": "illustration/platforma_npk-ovk.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "НПК ОВК",
+  "shape": "platform",
+  "sourcePhoto": "Платформы ОВК 13-6852-02.jpg",
+  "sourceVagonId": "W184",
+  "vagonIds": [
+   "W166",
+   "W168",
+   "W170",
+   "W184",
+   "W185",
+   "W196",
+   "W197",
+   "W207"
+  ],
+  "palette": {
+   "body": "#2965ab",
+   "accent": "#142f57",
+   "dark": "#1e1d1f"
+  }
+ },
+ {
+  "file": "platforma_npk-uvz.jpg",
+  "illustration": "illustration/platforma_npk-uvz.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "НПК УВЗ",
+  "shape": "platform",
+  "sourcePhoto": "Платформы УВЗ 13-192-03.jpg",
+  "sourceVagonId": "W150",
+  "vagonIds": [
+   "W150",
+   "W179",
+   "W180",
+   "W189",
+   "W190",
+   "W194"
+  ],
+  "palette": {
+   "body": "#4d8b80",
+   "accent": "#416b63",
+   "dark": "#222224"
+  }
+ },
+ {
+  "file": "platforma_rvrz.jpg",
+  "illustration": "illustration/platforma_rvrz.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "РВРЗ",
+  "shape": "platform",
+  "sourcePhoto": "Платформы РВРЗ Рославль 13-6716.jpg",
+  "sourceVagonId": "W165",
+  "vagonIds": [
+   "W165",
+   "W171",
+   "W199",
+   "W200",
+   "W201"
+  ],
+  "palette": {
+   "body": "#695949",
+   "accent": "#be3940",
+   "dark": "#1a191c"
+  }
+ },
+ {
+  "file": "platforma_rm-reil.jpg",
+  "illustration": "illustration/platforma_rm-reil.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "РМ Рейл",
+  "shape": "platform",
+  "sourcePhoto": "Платформы RM Rail 13-1284-01.jpg",
+  "sourceVagonId": "W157",
+  "vagonIds": [
+   "W152",
+   "W153",
+   "W154",
+   "W155",
+   "W156",
+   "W157",
+   "W158",
+   "W181",
+   "W191"
+  ],
+  "palette": {
+   "body": "#9e9d9b",
+   "accent": "#616160",
+   "dark": "#3b3a3b"
+  }
+ },
+ {
+  "file": "platforma_sinara-tm.jpg",
+  "illustration": "illustration/platforma_sinara-tm.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "Синара-ТМ",
+  "shape": "platform",
+  "sourcePhoto": "Платформы Синара Ярославпутьмаш 13-628.jpg",
+  "sourceVagonId": "W252",
+  "vagonIds": [
+   "W251",
+   "W252"
+  ],
+  "palette": {
+   "body": "#258a6a",
+   "accent": "#c8a960",
+   "dark": "#212225"
+  }
+ },
+ {
+  "file": "platforma_transmash.jpg",
+  "illustration": "illustration/platforma_transmash.jpg",
+  "typeId": "T004",
+  "type": "Платформа",
+  "mfr": "Трансмаш",
+  "shape": "platform",
+  "sourcePhoto": "Платформы ЭТМ Трансмаш 13-9751-01.jpg",
+  "sourceVagonId": "W176",
+  "vagonIds": [
+   "W167",
+   "W175",
+   "W176",
+   "W195"
+  ],
+  "palette": {
+   "body": "#19476f",
+   "accent": "#0f2c44",
+   "dark": "#17171d"
+  }
+ },
+ {
+  "file": "krytyi_altaivagon.jpg",
+  "illustration": "illustration/krytyi_altaivagon.jpg",
+  "typeId": "T005",
+  "type": "Крытый вагон",
+  "mfr": "Алтайвагон",
+  "shape": "boxcar",
+  "sourcePhoto": "Крытые вагоны Алтайвагон 11-2151.jpg",
+  "sourceVagonId": "W219",
+  "vagonIds": [
+   "W209",
+   "W219",
+   "W220",
+   "W221",
+   "W222"
+  ],
+  "palette": {
+   "body": "#959a92",
+   "accent": "#cdb03c",
+   "dark": "#191a1d"
+  }
+ },
+ {
+  "file": "krytyi_zmk.jpg",
+  "illustration": "illustration/krytyi_zmk.jpg",
+  "typeId": "T005",
+  "type": "Крытый вагон",
+  "mfr": "ЗМК",
+  "shape": "boxcar",
+  "sourcePhoto": "Крытые вагоны ЗМК 11-6783.jpg",
+  "sourceVagonId": "W210",
+  "vagonIds": [
+   "W210"
+  ],
+  "palette": {
+   "body": "#87939e",
+   "accent": "#1f573f",
+   "dark": "#1f1f22"
+  }
+ },
+ {
+  "file": "krytyi_zsk-kuban.jpg",
+  "illustration": "illustration/krytyi_zsk-kuban.jpg",
+  "typeId": "T005",
+  "type": "Крытый вагон",
+  "mfr": "ЗСК Кубань",
+  "shape": "boxcar",
+  "sourcePhoto": "Крытые вагоны ЗСК 11-9586-01.jpg",
+  "sourceVagonId": "W213",
+  "vagonIds": [
+   "W212",
+   "W213"
+  ],
+  "palette": {
+   "body": "#717c84",
+   "accent": "#464c51",
+   "dark": "#232123"
+  }
+ },
+ {
+  "file": "krytyi_npk-ovk.jpg",
+  "illustration": "illustration/krytyi_npk-ovk.jpg",
+  "typeId": "T005",
+  "type": "Крытый вагон",
+  "mfr": "НПК ОВК",
+  "shape": "boxcar",
+  "sourcePhoto": "Крытые вагоны ОВК 11-6874.jpg",
+  "sourceVagonId": "W214",
+  "vagonIds": [
+   "W214"
+  ],
+  "palette": {
+   "body": "#91a0b3",
+   "accent": "#28527a",
+   "dark": "#232224"
+  }
+ },
+ {
+  "file": "krytyi_npk-uvz.jpg",
+  "illustration": "illustration/krytyi_npk-uvz.jpg",
+  "typeId": "T005",
+  "type": "Крытый вагон",
+  "mfr": "НПК УВЗ",
+  "shape": "boxcar",
+  "sourcePhoto": "Крытые вагоны УВЗ 11-5225-01.jpg",
+  "sourceVagonId": "W217",
+  "vagonIds": [
+   "W216",
+   "W217"
+  ],
+  "palette": {
+   "body": "#e84a46",
+   "accent": "#952d2c",
+   "dark": "#2d292b"
+  }
+ },
+ {
+  "file": "krytyi_ntr.jpg",
+  "illustration": "illustration/krytyi_ntr.jpg",
+  "typeId": "T005",
+  "type": "Крытый вагон",
+  "mfr": "НТР",
+  "shape": "boxcar",
+  "sourcePhoto": "Крытые вагоны НТР 11-6759.jpg",
+  "sourceVagonId": "W215",
+  "vagonIds": [
+   "W215"
+  ],
+  "palette": {
+   "body": "#3a484d",
+   "accent": "#232c2f",
+   "dark": "#1e1e21"
+  }
+ },
+ {
+  "file": "krytyi_rm-reil.jpg",
+  "illustration": "illustration/krytyi_rm-reil.jpg",
+  "typeId": "T005",
+  "type": "Крытый вагон",
+  "mfr": "РМ Рейл",
+  "shape": "boxcar",
+  "sourcePhoto": "Крытые вагоны RM Rail 11-1268.jpg",
+  "sourceVagonId": "W218",
+  "vagonIds": [
+   "W218"
+  ],
+  "palette": {
+   "body": "#898b8d",
+   "accent": "#545657",
+   "dark": "#292829"
+  }
+ },
+ {
+  "file": "izotermicheskii_zsk-kuban.jpg",
+  "illustration": "illustration/izotermicheskii_zsk-kuban.jpg",
+  "typeId": "T006",
+  "type": "Изотермический",
+  "mfr": "ЗСК Кубань",
+  "shape": "reefer",
+  "sourcePhoto": "Изотермические вагоны ЗСК 16-6799.jpg",
+  "sourceVagonId": "W225",
+  "vagonIds": [
+   "W225"
+  ],
+  "palette": {
+   "body": "#d5dcea",
+   "accent": "#3448aa",
+   "dark": "#242423"
+  }
+ },
+ {
+  "file": "izotermicheskii_rm-reil.jpg",
+  "illustration": "illustration/izotermicheskii_rm-reil.jpg",
+  "typeId": "T006",
+  "type": "Изотермический",
+  "mfr": "РМ Рейл",
+  "shape": "reefer",
+  "sourcePhoto": "Изотермические вагоны RM Rail 16-1239.jpg",
+  "sourceVagonId": "W223",
+  "vagonIds": [
+   "W223",
+   "W224"
+  ],
+  "palette": {
+   "body": "#64605d",
+   "accent": "#3e3b39",
+   "dark": "#302d2d"
+  }
+ },
+ {
+  "file": "dumpkar_zmk.jpg",
+  "illustration": "illustration/dumpkar_zmk.jpg",
+  "typeId": "T007",
+  "type": "Думпкар",
+  "mfr": "ЗМК",
+  "shape": "dump",
+  "sourcePhoto": "Прочие ЗМК 33-1157-05.jpg",
+  "sourceVagonId": "W237",
+  "vagonIds": [
+   "W227",
+   "W236",
+   "W237"
+  ],
+  "palette": {
+   "body": "#363538",
+   "accent": "#e2c609",
+   "dark": "#212025"
+  }
+ },
+ {
+  "file": "dumpkar_npk-ovk.jpg",
+  "illustration": "illustration/dumpkar_npk-ovk.jpg",
+  "typeId": "T007",
+  "type": "Думпкар",
+  "mfr": "НПК ОВК",
+  "shape": "dump",
+  "sourcePhoto": "Прочие ОВК 32-6982-01.jpg",
+  "sourceVagonId": "W231",
+  "vagonIds": [
+   "W230",
+   "W231"
+  ],
+  "palette": {
+   "body": "#cad3dc",
+   "accent": "#39698a",
+   "dark": "#2a2830"
+  }
+ },
+ {
+  "file": "dumpkar_npk-uvz.jpg",
+  "illustration": "illustration/dumpkar_npk-uvz.jpg",
+  "typeId": "T007",
+  "type": "Думпкар",
+  "mfr": "НПК УВЗ",
+  "shape": "dump",
+  "sourcePhoto": "Прочие УВЗ 33-9985.jpg",
+  "sourceVagonId": "W240",
+  "vagonIds": [
+   "W229",
+   "W239",
+   "W240",
+   "W241"
+  ],
+  "palette": {
+   "body": "#848484",
+   "accent": "#515151",
+   "dark": "#181719"
+  }
+ },
+ {
+  "file": "dumpkar_rm-reil.jpg",
+  "illustration": "illustration/dumpkar_rm-reil.jpg",
+  "typeId": "T007",
+  "type": "Думпкар",
+  "mfr": "РМ Рейл",
+  "shape": "dump",
+  "sourcePhoto": "Прочие RM Rail 33-1297.jpg",
+  "sourceVagonId": "W238",
+  "vagonIds": [
+   "W238"
+  ],
+  "palette": {
+   "body": "#3e4044",
+   "accent": "#1e5caa",
+   "dark": "#1a1719"
+  }
+ },
+ {
+  "file": "prochie_altaivagon.jpg",
+  "illustration": "illustration/prochie_altaivagon.jpg",
+  "typeId": "T008",
+  "type": "Особый вагон",
+  "mfr": "Алтайвагон",
+  "shape": "tank",
+  "sourcePhoto": "Прочие Алтайвагон 15-289-03.jpg",
+  "sourceVagonId": "W254",
+  "vagonIds": [
+   "W254"
+  ],
+  "palette": {
+   "body": "#b7362a",
+   "accent": "#e17878",
+   "dark": "#29292b"
+  }
+ },
+ {
+  "file": "prochie_npk-uvz.jpg",
+  "illustration": "illustration/prochie_npk-uvz.jpg",
+  "typeId": "T008",
+  "type": "Особый вагон",
+  "mfr": "НПК УВЗ",
+  "shape": "bunker",
+  "sourcePhoto": "Прочие УВЗ 19-597.jpg",
+  "sourceVagonId": "W255",
+  "vagonIds": [
+   "W255"
+  ],
+  "palette": {
+   "body": "#676c72",
+   "accent": "#e23c10",
+   "dark": "#191718"
+  }
+ },
+ {
+  "file": "prochie_rm-reil.jpg",
+  "illustration": "illustration/prochie_rm-reil.jpg",
+  "typeId": "T008",
+  "type": "Особый вагон",
+  "mfr": "РМ Рейл",
+  "shape": "autorack",
+  "sourcePhoto": "Прочие RM Rail 11-1291-01.jpg",
+  "sourceVagonId": "W253",
+  "vagonIds": [
+   "W253"
+  ],
+  "palette": {
+   "body": "#8d8d8d",
+   "accent": "#575757",
+   "dark": "#1b1c1f"
+  }
+ }
+]

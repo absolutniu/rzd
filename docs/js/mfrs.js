@@ -2,6 +2,8 @@
    Вагоностроительные предприятия: список #/mfrs и карточка #/mfr/M100
    ============================================================ */
 const mfrState = { comp: new Set(), types: new Set() };
+// головные (управляющие) компании, которых нет в собственной таблице «Предприятия …» (замечания 08.12.2026)
+const UNITS_WITHOUT_SELF = new Set(["M700", "M1000"]);  // ПАО «НПК ОВК», ООО «УК РМ Рейл»
 const mainMfrs = () => DATA.manufacturers.filter(m => !m.parent_id);
 const mfrHasPage = () => true;
 const mfrPageId = id => id;
@@ -141,9 +143,9 @@ function renderMfr(params) {
       <div class="bcard c7">
         <h3>${children.length ? `Предприятия ${esc(m.short_name || "")}` : "Предприятие"}</h3>
         <div class="scroll-x"><table class="grid-table">
-          <thead><tr><th>Наименование</th><th>Адрес</th><th>Сфера деятельности</th></tr></thead>
-          <tbody>${[m, ...children].map(c => `<tr class="${c.id !== m.id ? "click" : ""}" ${c.id !== m.id ? `onclick="nav('#/mfr/${c.id}')"` : ""}>
-            <td>${esc(c.full_name)}</td><td>${esc([c.region, c.city].filter(Boolean).join(", ") || "—")}</td><td>${esc(c.enterprise_type || "—")}</td></tr>`).join("")}</tbody>
+          <thead><tr><th>Клеймо</th><th>Наименование</th><th>Адрес</th><th>Сфера деятельности</th></tr></thead>
+          <tbody>${(children.length && UNITS_WITHOUT_SELF.has(m.id) ? children : [m, ...children]).map(c => `<tr class="${c.id !== m.id ? "click" : ""}" ${c.id !== m.id ? `onclick="nav('#/mfr/${c.id}')"` : ""}>
+            <td class="mono stamp">${esc(c.stamp_number || "—")}</td><td>${esc(c.full_name)}</td><td>${esc([c.region, c.city].filter(Boolean).join(", ") || "—")}</td><td>${esc(c.enterprise_type || "—")}</td></tr>`).join("")}</tbody>
         </table></div>
       </div>
 

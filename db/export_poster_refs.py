@@ -109,3 +109,48 @@ no_photo = [r for r in rows if r["Файл"] == "нет фото"]
        if no_photo else ""),
     encoding="utf-8")
 print(f"сочетаний {len(rows)}, с фото {n}, без фото {len(no_photo)} -> {OUT}")
+
+# ---- остальные модели: фото вагонов, у которых своего постера нет (в постер группы попала другая модель) ----
+# Рисунок группы «тип × предприятие» другим моделям не подходит: у них другой род, число осей, кузов (замечания
+# 08.12.2026) — каждой модели нужен свой постер. Пачки по 5 моделей, чтобы нейросеть не путала вагоны:
+# exports/photos_without_poster/пачка_NN/NNN_Тип_Предприятие_модель.jpg, нумерация продолжает референсы (055…)
+BATCH = 5
+REST = ROOT / "exports" / "photos_without_poster"
+if REST.exists():
+    shutil.rmtree(REST)
+REST.mkdir(parents=True)
+on_poster = {r["Модель на фото"] + "|" + r["Тип"] + "|" + r["Предприятие"] for r in rows if r["№"]}
+num_by_group = {(r["Тип"], r["Предприятие"], m.strip()): r["№"] for r in rows for m in r["Все модели"].split(",")}
+rest_rows, k, no_photo_models = [], n, []
+for v in sorted(cat["vagons"], key=lambda v: (order.index(v["typeId"]), name(head(v["mfrId"])), v["model"])):
+    company = name(head(v["mfrId"]))
+    if f"{v['model']}|{TYPE_NAME[v['typeId']]}|{company}" in on_poster:
+        continue
+    ph = photos(v)
+    if not ph:
+        no_photo_models.append(f"{TYPE_NAME[v['typeId']]} — {company}: {v['model']} ({v['id']})")
+        continue
+    p = max(ph, key=lambda q: (aspect(q)[0] > 2.2, q.parent.name == "Photo", aspect(q)[0], aspect(q)[1]))
+    k += 1
+    safe = lambda s: "".join(c if c.isalnum() or c in "-." else "_" for c in s).strip("_")
+    fname = f"{k:03d}_{safe(TYPE_NAME[v['typeId']])}_{safe(company)}_{safe(v['model'])}{p.suffix.lower()}"
+    batch = f"пачка_{(k - n - 1) // BATCH + 1:02d}"
+    (REST / batch).mkdir(exist_ok=True)
+    shutil.copy2(p, REST / batch / fname)
+    rest_rows.append({"№": k, "Пачка": batch, "id вагона": v["id"], "Тип": TYPE_NAME[v["typeId"]], "Род вагона": kinds.get(v.get("kindId"), ""),
+                      "Предприятие": company, "Завод": name(mfr[v["mfrId"]]), "Модель": v["model"],
+                      "Файл": fname})
+with open(REST / "список.csv", "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(rest_rows[0]), delimiter=";")
+    w.writeheader()
+    w.writerows(rest_rows)
+readme = [f"Фото моделей, у которых нет своего постера: {len(rest_rows)} (постеры 01–{n:02d} нарисованы по одной модели на «тип × предприятие»,",
+          "а рисунок другим моделям группы не подходит — у них другой род, число осей, кузов).",
+          f"Пачки по {BATCH} моделей — отправляйте в нейросеть по одной пачке, чтобы она не путала вагоны.",
+          f"Номера продолжают референсы: {n + 1:03d}–{k:03d}. Имя файла: №_Тип_Предприятие_модель; id вагона — в список.csv.",
+          "Готовые постеры назовите по номеру: poster_055.png, poster_056.png … и положите в exports/editorial_posters.",
+          "Пока своего постера нет, на сайте у модели показывается её фото."]
+if no_photo_models:
+    readme += ["", f"Без фото вообще ({len(no_photo_models)}):"] + ["  " + m for m in no_photo_models]
+(REST / "README.txt").write_text("\n".join(readme) + "\n", encoding="utf-8")
+print(f"без своего постера: {len(rest_rows)} фото, без фото {len(no_photo_models)} -> {REST}")

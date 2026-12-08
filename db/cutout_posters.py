@@ -21,7 +21,7 @@ T0, T1 = 7.0, 16.0   # ΔE от бумаги: ниже T0 — фон, выше T
 MARGIN = 24          # поля вокруг вагона в вырезке, px
 # цистерны, у которых светлый котёл почти цвета бумаги и цвет «откусывает» часть корпуса: достраиваем верх котла
 # по выпуклой оболочке (лучше чуть бумаги по краю, чем срезанный вагон). Номер постера = номер референса.
-CONVEX = {"15"}      # 15-6900-04 (НПК ОВК)
+CONVEX = {15}        # 15-6900-04 (НПК ОВК)
 
 
 def paper_model(lab, fg):
@@ -177,10 +177,12 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     files = sorted(SRC.glob("poster_*.png"))
     # имена как в наборе референсов (exports/posters_refs: «07_Полувагон_НПК_УВЗ_12-132»), номер постера = номер референса
-    refs = {p.name[:2]: p.stem for p in (ROOT / "exports" / "posters_refs").glob("*.jpg")}
+    refs = {int(p.name.split("_")[0]): p.stem for p in [*(ROOT / "exports" / "posters_refs").glob("*.jpg"),
+                                                         *(ROOT / "exports" / "photos_without_poster").glob("*/*.jpg")]}
     for f in files:
-        name = refs.get(f.stem[-2:], f.stem) + ".png"
-        img, box = cutout(f, convex=name[:2] in CONVEX)
+        num = int(f.stem.split("_")[-1])                    # poster_15 / poster_055
+        name = refs.get(num, f.stem) + ".png"
+        img, box = cutout(f, convex=num in CONVEX)
         ok, buf = cv2.imencode(".png", img)  # imwrite не умеет кириллицу в пути на Windows
         (OUT / name).write_bytes(buf.tobytes())
         print(f"{f.name}: {img.shape[1]}×{img.shape[0]} (рамка {box})", flush=True)

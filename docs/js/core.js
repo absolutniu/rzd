@@ -165,12 +165,12 @@ const FIELD_ORDER = Object.keys(FIELD_LABELS);
 const VIEWS = {
   "": "renderHub", catalog: "renderCatalogRoute", vagon: "renderVagon", mfrs: "renderMfrs", mfr: "renderMfr", cargo: "renderCargoPage",
   depots: "renderDepotsRoute", depot: "renderDepotsRoute", parts: "renderPartsRoute", compare: "renderCompare",
-  nearest: "renderNearest", new: "renderNew", about: "renderAbout", contacts: "renderContacts",
+  nearest: "renderNearest", new: "renderNew", about: "renderAbout", contacts: "renderContacts", smgr: "renderSmgr",
 };
 const VIEW_SECTION = { "": "hub", depot: "depots" };
 // разделы с фильтрами: ушли из раздела в другой — фильтры раздела сбрасываются (замечание 16.11.2026).
 // Карточка вагона и сравнение — часть раздела «Грузовые вагоны»: заглянули в карточку и вернулись — фильтры на месте
-const FILTER_SECTION = { catalog: "catalog", vagon: "catalog", compare: "catalog", depots: "depots", depot: "depots", mfrs: "mfrs", mfr: "mfrs" };
+const FILTER_SECTION = { catalog: "catalog", vagon: "catalog", compare: "catalog", smgr: "catalog", depots: "depots", depot: "depots", mfrs: "mfrs", mfr: "mfrs" };
 const FILTER_RESET = {
   catalog: () => { catState.sort = null; catState.axle.clear(); catState.mfrs.clear(); catState.cert.clear(); },
   depots: () => { depState.model = null; depState.selected = null; ["railways", "holdings", "repairs", "services"].forEach(k => depState[k].clear()); },

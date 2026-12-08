@@ -71,10 +71,12 @@ function repairStatsHTML(v) {
     return { d: ds.length, r: new Set(ds.map(d => d.railway_id).filter(Boolean)).size };
   };
   const dr = by("RT001"), kr = by("RT002");
-  if (!dr.d && !kr.d) return `<p class="no-data">данные о депо для этой модели пока не внесены</p>`;
+  // ремонт по авторизации и авторизованных депо нет — честные нули, а не «не внесены»
+  if (!dr.d && !kr.d && info.mode !== "direct") return `<p class="no-data">данные о депо для этой модели пока не внесены</p>`;
   const row = (k, s) => `<div class="row"><span class="kind">${k}</span><span class="w">в</span><span class="num"><b>${s.d}</b><span>${plural(s.d, "депо", "депо", "депо")}</span></span><span class="w">на</span><span class="num"><b>${s.r}</b><span>${plural(s.r, "дороге", "дорогах", "дорогах")}</span></span></div>`;
-  return `<div class="repair-stat">${dr.d ? row("ДР", dr) : ""}${kr.d ? row("КР", kr) : ""}</div>
-    <p class="caption" style="font-size:12.5px;margin-top:10px">${info.mode === "direct" ? "по авторизации на эту модель" : `по компетенции депо для рода «${esc(kindName(v) || TYPE_META[v.typeId].name)}»`}</p>
+  const both = info.mode === "direct";  // по авторизации — обе строки всегда, даже с нулями
+  return `<div class="repair-stat">${dr.d || both ? row("ДР", dr) : ""}${kr.d || both ? row("КР", kr) : ""}</div>
+    <p class="caption" style="font-size:12.5px;margin-top:10px">${info.mode === "direct" ? (info.depots.size ? "по авторизации на эту модель" : "ремонт по авторизации на модель — авторизованных депо пока нет") : `по компетенции депо для рода «${esc(kindName(v) || TYPE_META[v.typeId].name)}»`}</p>
     <div class="bcard-foot"><a class="go-link" href="#/depots/model/${v.id}">подробнее</a></div>`;
 }
 
@@ -118,8 +120,9 @@ function renderVagon(params) {
         <div class="model">${esc(v.model)}</div>
         ${v.modelNote ? `<div class="note">(${esc(v.modelNote)})</div>` : ""}
         <div class="vhero-media${wagonPicIsIll(v) ? " ill" : ""}">${wagonPic(v) ? `<img src="${wagonPic(v)}" alt="${esc(meta.name + " " + v.model)}">` : ICONS[v.typeId]}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          ${v.axle25 ? `<span class="axle-line">${axleBadge()} повышенная осевая нагрузка 25 тс</span>` : "<span></span>"}
+        <div class="vhero-foot">
+          ${v.axle25 ? axleBadge("Повышенная осевая нагрузка 25 тс").replace('class="axle-badge"', 'class="axle-badge lg"') : "<span></span>"}
+          <a class="btn ghost sm smgr-btn" href="#/smgr/${v.id}">Карточка вагона по СМГР →</a>
           <label class="vcard-compare" style="border:none;padding:0"><input type="checkbox" data-cmp="${v.id}" ${compareSet.has(v.id) ? "checked" : ""} onchange="toggleCompare('${v.id}')"> добавить к сравнению</label>
         </div>
       </div>
@@ -130,6 +133,8 @@ function renderVagon(params) {
           <dl class="kv-list">
             <div class="kv"><dt>Производитель</dt><dd><a href="#/mfr/${mfrPageId(v.mfrId)}" style="text-decoration:none">${esc(mfrFull(v.mfrId))}</a></dd></div>
             ${v.kdNumber ? `<div class="kv"><dt>Номер КД</dt><dd class="mono">${esc(v.kdNumber)}</dd></div>` : ""}
+            ${v.tuNumber ? `<div class="kv"><dt>Номер ТУ</dt><dd class="mono">${esc(v.tuNumber)}</dd></div>` : ""}
+            ${v.smgrCode ? `<div class="kv"><dt>Код модели по СМГР</dt><dd class="mono">${esc(v.smgrCode)}</dd></div>` : ""}
             ${v.specialization ? `<div class="kv"><dt>Учётная специализация</dt><dd>${esc(v.specialization)}</dd></div>` : ""}
           </dl>
           ${m?.website ? `<div class="bcard-foot">${siteLink(m.website, "на сайт производителя")}</div>` : ""}
@@ -185,6 +190,30 @@ function renderVagon(params) {
         <h3>Запчасти для ремонта</h3>
         ${partsLinksHTML(v)}
       </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Карточка вагона по СМГР: #/smgr/W001 — подраздел в подготовке (заработает после дополнения
+   решениями Комиссии вагонного хозяйства, замечания 08.12.2026); пока — что уже известно по СМГР ---------- */
+function renderSmgr(params) {
+  const v = VAGON_BY_ID.get(params[0]);
+  const back = v ? `#/vagon/${v.id}` : "#/catalog";
+  const crumbs = [["Главная", "#/"], ["Грузовые вагоны", "#/catalog"]];
+  if (v) crumbs.push(["модель " + v.model, back]);
+  crumbs.push(["карточка по СМГР", null]);
+  $("view-smgr").innerHTML = bandHTML("Карточка вагона по СМГР") + `<div class="wrap">
+    ${crumbsHTML(crumbs)}
+    <div class="bcard" style="max-width:760px;margin-top:26px">
+      ${v ? `<h3>${esc(TYPE_BY_ID.get(v.typeId) || TYPE_META[v.typeId].name)} <span class="mono" style="color:var(--accent)">${esc(v.model)}</span></h3>
+      <dl class="kv-list">
+        <div class="kv"><dt>Код модели по СМГР</dt><dd class="mono">${esc(v.smgrCode || "не указан")}</dd></div>
+        ${v.tuNumber ? `<div class="kv"><dt>Номер ТУ</dt><dd class="mono">${esc(v.tuNumber)}</dd></div>` : ""}
+        <div class="kv"><dt>Производитель</dt><dd>${esc(mfrFull(v.mfrId))}</dd></div>
+      </dl>` : ""}
+      <p class="no-data" style="margin-top:16px">Раздел в подготовке: карточка вагона по Справочнику моделей грузовых вагонов (СМГР)
+        появится после дополнения решениями Комиссии вагонного хозяйства.</p>
+      <div class="bcard-foot"><a class="go-link" href="${back}">${v ? "к карточке модели" : "в каталог"}</a></div>
     </div>
   </div>`;
 }

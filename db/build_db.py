@@ -336,12 +336,13 @@ def main():
     load("ID вагоностр. произ",
          """INSERT INTO manufacturers
             (id, full_name, short_name, country, region, city, enterprise_type,
-             produces_25tf_vagons, website, telegram_1, telegram_2, telegram_3)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+             produces_25tf_vagons, website, telegram_1, telegram_2, telegram_3, stamp_number)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
          lambda r: (r["ID предприятия"], r["Наименование"], c(r["Краткое наименование"]),
                     c(r["Страна"]), c(r["Регион"]), c(r["Город"]), c(r["Тип предприятия"]),
                     c(r["Компетенции по производству вагонов 25 тс"]), c(r["Сайт"]),
-                    c(r["Канал Телеграм 1"]), c(r["Канал Телеграм 2"]), c(r["Канал Телеграм 3"])))
+                    c(r["Канал Телеграм 1"]), c(r["Канал Телеграм 2"]), c(r["Канал Телеграм 3"]),
+                    c(r.get("Номер клейма предприятия"))))
 
     for r in rows("ВСЗ_Структур"):
         cur.execute("UPDATE manufacturers SET parent_id = ? WHERE id = ?",
@@ -377,13 +378,15 @@ def main():
     load("ID вагоны_общ",
          """INSERT INTO vagons
             (id, vagon_type_id, vagon_kind_id, model, model_note, manufacturer_id, kd_number,
-             accounting_specialization, europallet_count, requires_authorization, axle_load_25)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+             accounting_specialization, europallet_count, requires_authorization, axle_load_25,
+             smgr_code, tu_number)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
          lambda r: (r["ID вагона"], r["ID тип вагона"], c(r["ID род вагона"]), c(r["Модель"]),
                     c(r["Примечание к модели"]), c(r["ID производителя"]), c(r["Номер КД"]),
                     c(r["Учетная специализация"]), i(r["Количество европаллет, шт."]),
                     c(r.get("Ремонт по авторизации", r.get("Требуется авторизация"))),
-                    c(r.get("Повышенная осевая нагрузка 25 тс"))))
+                    c(r.get("Повышенная осевая нагрузка 25 тс")),
+                    c(r.get("Код модели по СМГР")), c(r.get("Номер ТУ"))))
 
     load("ID тележки_общ",
          """INSERT INTO bogies (id, model, model_note, manufacturer_id, axle_load_tf, axle_load_kn)

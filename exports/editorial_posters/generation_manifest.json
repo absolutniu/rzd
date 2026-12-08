@@ -1,0 +1,330 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: style-transfer. Make ONE independent premium editorial poster from this photograph, strict 3:4 vertical canvas. Rough warm off-white paper throughout. Top half completely empty paper. In the bottom half, center a SMALL minimalist hand-drawn illustration of the main railway wagon at 75% canvas height, taking only 10–20% of bottom-half area; plentiful negative space. Preserve this particular wagon's essential silhouette, proportions, viewing angle, distinctive body structure, livery and bogies. Remove distracting background, other wagons and tiny lettering. Highly simplify: delicate imperfect graphite lines and a few bold clearly defined acrylic FLAT color shapes, visibly handmade brush marks, organic edges, paper grain. At most FOUR main colors extracted from source plus paper; controlled harmonious palette. Only a few faint ground strokes. Quiet poetic refined innocent relaxed thoughtful premium book-cover aesthetic. No typography, no photograph, no collage, no border, no extra objects. Output one 3:4 poster only.",
+  "images": [
+    {
+      "number": 1,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\01_Полувагон_Алтайвагон_12-2153.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-cc14d49d-7a3e-4dd8-99d2-0ed11e07475f.png",
+      "output": "poster_01.png"
+    },
+    {
+      "number": 2,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\02_Полувагон_Алтайвагон-БВСЗ_12-9780-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-72f74c4b-c3a8-42a4-8aa4-bad67658f2d3.png",
+      "output": "poster_02.png"
+    },
+    {
+      "number": 3,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\03_Полувагон_ЗМК_12-9837.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-0a40c577-5d93-4a25-8410-9441883f5f1a.png",
+      "output": "poster_03.png"
+    },
+    {
+      "number": 4,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\04_Полувагон_ЗСК_Кубань_12-3235.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-614ae195-59f3-4070-a5db-aa65b8a487ef.png",
+      "output": "poster_04.png"
+    },
+    {
+      "number": 5,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\05_Полувагон_КАВАЗ_12-1303-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-129568fa-32b4-42e2-859a-78077fa435ff.png",
+      "output": "poster_05.png"
+    },
+    {
+      "number": 6,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\06_Полувагон_НПК_ОВК_12-6745.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-8e906ec0-2fc3-4702-8b48-a56ef843be39.png",
+      "output": "poster_06.png"
+    },
+    {
+      "number": 7,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\07_Полувагон_НПК_УВЗ_12-132.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-307faa3f-ebba-4bb7-928f-7a0e87cf63bf.png",
+      "output": "poster_07.png"
+    },
+    {
+      "number": 8,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\08_Полувагон_НТР_12-6760.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-a7539b95-0c2c-4cbd-8b14-e84d43efcf4a.png",
+      "output": "poster_08.png"
+    },
+    {
+      "number": 9,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\09_Полувагон_РВРЗ_12-9766.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-a6cdca37-dc36-4f2c-a4f0-ad98360835df.png",
+      "output": "poster_09.png"
+    },
+    {
+      "number": 10,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\10_Полувагон_РМ_Рейл_12-1293-03.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-6893cc9a-dae6-46fb-bd48-dbcecbb4df50.png",
+      "output": "poster_10.png"
+    },
+    {
+      "number": 11,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\11_Полувагон_РТ-Новые_Горизонты_12-9046.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-9c1d9076-60ee-4aff-8d5a-4db1f788977c.png",
+      "output": "poster_11.png"
+    },
+    {
+      "number": 12,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\12_Цистерна_Алтайвагон_15-9872.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-494e878b-bfbf-4c21-a8c0-e8eea1589400.png",
+      "output": "poster_12.png"
+    },
+    {
+      "number": 13,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\13_Цистерна_Алтайвагон-БВСЗ_15-2167-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-17f26d9b-ece5-404e-8541-00235dcf4143.png",
+      "output": "poster_13.png"
+    },
+    {
+      "number": 14,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\14_Цистерна_ЗМК_15-3208-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-982ff02f-81a5-4cd5-9c9c-38a981372a21.png",
+      "output": "poster_14.png"
+    },
+    {
+      "number": 15,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\15_Цистерна_НПК_ОВК_15-6900-04.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-88e7c535-822f-4379-850b-36d96c99b203.png",
+      "output": "poster_15.png"
+    },
+    {
+      "number": 16,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\16_Цистерна_НПК_УВЗ_15-157.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-8eee0f7c-242e-42d0-a081-7c828eade424.png",
+      "output": "poster_16.png"
+    },
+    {
+      "number": 17,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\17_Цистерна_НТР_15-6758.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-b52790a1-f954-4f7c-b4ad-f58b3748f320.png",
+      "output": "poster_17.png"
+    },
+    {
+      "number": 18,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\18_Цистерна_РВРЗ_15-3202.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-85593529-5e75-4e93-b852-dcd9ba82a397.png",
+      "output": "poster_18.png"
+    },
+    {
+      "number": 19,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\19_Цистерна_РМ_Рейл_15-1271__Находка.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-99ffff21-c4ec-4623-a806-82f949428f7d.png",
+      "output": "poster_19.png"
+    },
+    {
+      "number": 20,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\20_Хоппер_Алтайвагон_19-2168.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-1b779c80-8b9a-40dc-86d9-d840ca1c0023.png",
+      "output": "poster_20.png"
+    },
+    {
+      "number": 21,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\21_Хоппер_Алтайвагон-БВСЗ_19-9950.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-fc306b52-50be-433a-9a13-ceb0d71aa0b4.png",
+      "output": "poster_21.png"
+    },
+    {
+      "number": 22,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\22_Хоппер_ЗМК_19-6870.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-251dda92-7f42-45c6-bdca-4b2272e6ad2b.png",
+      "output": "poster_22.png"
+    },
+    {
+      "number": 23,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\23_Хоппер_КАВАЗ_19-9838-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-587b4b64-df54-4e13-b51e-a0a22109470b.png",
+      "output": "poster_23.png"
+    },
+    {
+      "number": 24,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\24_Хоппер_НПК_ОВК_19-6978-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-f4eccb86-2037-4d0a-8a32-a65b3c60da46.png",
+      "output": "poster_24.png"
+    },
+    {
+      "number": 25,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\25_Хоппер_НПК_УВЗ_19-5153-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-3fccc993-bb7a-4e07-b8d9-8f610e84e065.png",
+      "output": "poster_25.png"
+    },
+    {
+      "number": 26,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\26_Хоппер_РМ_Рейл_19-1298.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-d8b7f21b-7839-4572-9905-a07243cbbc6c.png",
+      "output": "poster_26.png"
+    },
+    {
+      "number": 27,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\27_Хоппер_РТ-Новые_Горизонты_19-970-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-6b8828a5-94a9-48bb-a117-88fa5e3166b5.png",
+      "output": "poster_27.png"
+    },
+    {
+      "number": 28,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\28_Хоппер_Синара-ТМ_ВПМ-770.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-77ecd547-4dda-4245-b2c6-4212b284d05c.png",
+      "output": "poster_28.png"
+    },
+    {
+      "number": 29,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\29_Платформа_Алтайвагон_13-2162.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-84ea52ae-a55c-4b2c-890f-55d52afca09c.png",
+      "output": "poster_29.png"
+    },
+    {
+      "number": 30,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\30_Платформа_Алтайвагон-БВСЗ_13-644.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-c8341bce-8bbc-4031-95f8-3e0b5dfa0be2.png",
+      "output": "poster_30.png"
+    },
+    {
+      "number": 31,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\31_Платформа_ЗМК_13-1167.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-a52cd267-7a83-42a5-95db-5251e98a1aee.png",
+      "output": "poster_31.png"
+    },
+    {
+      "number": 32,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\32_Платформа_КАВАЗ_13-9781.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-22f562d4-b1f6-48ed-a326-ba0fef3fd928.png",
+      "output": "poster_32.png"
+    },
+    {
+      "number": 33,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\33_Платформа_НПК_ОВК_13-6852-02.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-b75fdfb6-52c3-4d74-832a-015deb0e3347.png",
+      "output": "poster_33.png"
+    },
+    {
+      "number": 34,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\34_Платформа_НПК_УВЗ_13-192-03.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-486a6560-c811-4999-9ca9-c8057dca183c.png",
+      "output": "poster_34.png"
+    },
+    {
+      "number": 35,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\35_Платформа_РВРЗ_13-6716.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-8a81694b-11c2-43c9-b748-855079d2b8f5.png",
+      "output": "poster_35.png"
+    },
+    {
+      "number": 36,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\36_Платформа_РМ_Рейл_13-1284.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-6b6be14a-f994-4e90-9be8-1e458b1de309.png",
+      "output": "poster_36.png"
+    },
+    {
+      "number": 37,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\37_Платформа_Синара-ТМ_13-628.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-cfef1ee8-1c97-4378-8155-3af6f57364a2.png",
+      "output": "poster_37.png"
+    },
+    {
+      "number": 38,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\38_Платформа_Трансмаш_13-9751-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-95cf5b44-776e-49a7-926c-afa7a59aad16.png",
+      "output": "poster_38.png"
+    },
+    {
+      "number": 39,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\39_Крытый_Алтайвагон_11-2151.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-a374a0b9-a4c7-4352-9703-ad9cf4f7407b.png",
+      "output": "poster_39.png"
+    },
+    {
+      "number": 40,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\40_Крытый_ЗМК_11-6783.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-fad6c3a2-2a93-41cd-8580-d50191b9d592.png",
+      "output": "poster_40.png"
+    },
+    {
+      "number": 41,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\41_Крытый_ЗСК_Кубань_11-9586.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-18f147a1-030a-41f9-8aad-b19de3f8f420.png",
+      "output": "poster_41.png"
+    },
+    {
+      "number": 42,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\42_Крытый_НПК_ОВК_11-6874.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-f3cce765-29ce-4f59-838a-c5161758faf9.png",
+      "output": "poster_42.png"
+    },
+    {
+      "number": 43,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\43_Крытый_НПК_УВЗ_11-5225-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-347ccae3-785d-4523-9fd8-6ebd87e59c8e.png",
+      "output": "poster_43.png"
+    },
+    {
+      "number": 44,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\44_Крытый_НТР_11-6759.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-b030ed63-9202-46f4-930d-d2b20dda51bd.png",
+      "output": "poster_44.png"
+    },
+    {
+      "number": 45,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\45_Крытый_РМ_Рейл_11-1268.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-a68762c8-deb2-4c96-b287-80b4ff257e20.png",
+      "output": "poster_45.png"
+    },
+    {
+      "number": 46,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\46_Изотермический_ЗСК_Кубань_16-6799.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-1e6db457-c7d0-463f-8802-00e1dc13affa.png",
+      "output": "poster_46.png"
+    },
+    {
+      "number": 47,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\47_Изотермический_РМ_Рейл_16-1239.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-04e943cc-cfc3-47de-8484-9c0b51d0f03e.png",
+      "output": "poster_47.png"
+    },
+    {
+      "number": 48,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\48_Думпкар_ЗМК_33-1157-05.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-a150d679-75b9-448c-b432-505607f0a14b.png",
+      "output": "poster_48.png"
+    },
+    {
+      "number": 49,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\49_Думпкар_НПК_ОВК_32-6982-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-87637d8c-e883-4e17-8a4c-fc04f179655f.png",
+      "output": "poster_49.png"
+    },
+    {
+      "number": 50,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\50_Думпкар_НПК_УВЗ_33-9985.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-490c664d-8068-4b61-8e0d-cdec59917508.png",
+      "output": "poster_50.png"
+    },
+    {
+      "number": 51,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\51_Думпкар_РМ_Рейл_33-1297.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-230cf1da-5077-4774-8124-ea9b0d347584.png",
+      "output": "poster_51.png"
+    },
+    {
+      "number": 52,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\52_Особый_Алтайвагон_15-289-03.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-58b4b3c5-c2ba-4b28-9c42-e00b2ebee7d0.png",
+      "output": "poster_52.png"
+    },
+    {
+      "number": 53,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\53_Особый_НПК_УВЗ_19-597.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-3b7d99c8-250e-4d43-b6fe-9e8045df3a84.png",
+      "output": "poster_53.png"
+    },
+    {
+      "number": 54,
+      "source": "D:\\dev\\siebel_ai_development-main\\output\\posters_refs\\posters_refs\\54_Особый_РМ_Рейл_11-1291-01.jpg",
+      "generated": "C:\\Users\\user\\.codex\\generated_images\\01a1e044-7c51-7162-b0ca-b759c1d5d11c\\exec-fc2a8772-d4d1-4ae3-b26e-ca7bc1b9fe98.png",
+      "output": "poster_54.png"
+    }
+  ]
+}

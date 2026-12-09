@@ -37,6 +37,7 @@ db/
   build_photos.py       photo_match_results.json + docs/Photo/ -> docs/photos/
   export_poster_refs.py  каталог + фото -> exports/posters_refs/ (один вагон на «тип × предприятие» для нейросети)
   cutout_posters.py     сгенерированные постеры (exports/editorial_posters) -> вагоны без фона (cutout/)
+  build_kvh.py         sources/kvh_decisions.xlsx (решения КВХ по моделям) -> docs/data/kvh.json (карточка вагона, «История модели»)
   build_illustrations.py  cutout + список.csv -> docs/illustrations/ (рисунки вагонов на сайте вместо фото;
                         фото/рисунок — переключатель WAGON_PICS в docs/js/core.js, проверка: ?pics=photo)
   rzd.db               собранная база (пересоздаётся build_db.py)

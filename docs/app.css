@@ -290,6 +290,52 @@ footer.foot .wrap { padding-top: 22px; padding-bottom: 32px; display: flex; gap:
 .vhero-foot .smgr-btn { margin-left: auto; }
 table.grid-table td.stamp { white-space: nowrap; color: var(--ink-soft); }
 
+/* История модели: решения КВХ (карточка вагона) */
+.kvh-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; }
+.kvh-top h3 { margin: 0; }
+.kvh-sum { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-soft); }
+.kvh-sum b { color: var(--ink); font-size: 16px; }
+.kvh-sum .no b, .kvh-sum .no { color: var(--danger, #c0392b); }
+.kvh-sub { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); font-weight: 600; margin: 16px 0 8px; }
+.kvh-codes-t td { font-size: 13px; }
+.kvh-codes-t tr.this td { background: var(--accent-soft); }
+.kvh-this { font-family: var(--sans, inherit); font-size: 11px; font-weight: 700; color: var(--accent); margin-left: 6px; white-space: nowrap; }
+.kvh-off { font-size: 11.5px; color: var(--ink-faint); margin-left: 6px; white-space: nowrap; }
+.kvh-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip-btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip-btn span { color: var(--ink-faint); margin-left: 4px; font-size: 12px; }
+.chip-btn.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.chip-btn.on span { color: inherit; opacity: .7; }
+.chip-btn.red:not(.on) { color: var(--danger, #c0392b); }
+.kvh-line { position: relative; padding-left: 26px; border-left: 2px solid var(--line); margin-left: 8px; }
+.kvh-year { position: relative; margin: 18px 0 8px -26px; padding-left: 26px; font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink-soft); }
+.kvh-year:first-child { margin-top: 0; }
+.kvh-ev { position: relative; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.kvh-ev::before { content: ""; position: absolute; left: -34px; top: 16px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--panel); border: 3px solid var(--ink-faint); }
+.kvh-ev.ok::before { border-color: var(--ok, #1f9d55); }
+.kvh-ev.no::before { border-color: var(--danger, #c0392b); background: var(--danger, #c0392b); }
+.kvh-ev.no { border-color: color-mix(in srgb, var(--danger, #c0392b) 40%, var(--line)); }
+.kvh-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kvh-kind { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 3px 8px; border-radius: 6px; background: var(--panel-sunken); color: var(--ink-soft); }
+.kvh-kind.k-tu, .kvh-kind.k-notice { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.kvh-kind.k-maker { background: color-mix(in srgb, var(--axle) 14%, transparent); color: var(--axle); }
+.kvh-st { font-size: 12px; font-weight: 700; }
+.kvh-st.ok { color: var(--ok, #1f9d55); }
+.kvh-st.no { color: var(--danger, #c0392b); }
+.kvh-text { margin-top: 6px; font-weight: 600; font-size: 14.5px; line-height: 1.4; white-space: pre-line; }
+.kvh-text.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.kvh-text.clamp::after { content: ""; }
+.kvh-meta { margin-top: 4px; font-size: 12.5px; color: var(--ink-faint); }
+.kvh-chips, .kvh-makers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.kvh-makers .k { font-size: 12.5px; color: var(--ink-soft); margin-right: 2px; }
+.kvh-chip { font-size: 12.5px; background: var(--panel-sunken); border-radius: 6px; padding: 3px 8px; }
+.kvh-chip i { font-style: normal; color: var(--ink-faint); margin-right: 3px; }
+.kvh-chip b.mono { color: var(--accent); font-weight: 700; }
+.kvh-note { margin-top: 8px; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--panel-sunken); color: var(--ink-soft); }
+.kvh-note.no { background: color-mix(in srgb, var(--danger, #c0392b) 9%, transparent); color: var(--ink); }
+@media (max-width: 640px) { .kvh-line { padding-left: 18px; margin-left: 4px; } .kvh-ev::before { left: -26px; } .kvh-year { margin-left: -18px; padding-left: 18px; } }
+
 /* выпадающие кнопки сортировки/фильтров (как в макетах) */
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; }
 .dd { position: relative; }

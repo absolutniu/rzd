@@ -254,9 +254,9 @@ function renderKvh(v, data) {
       <div class="kvh-sum">${isFinite(first) ? `<span>в СМГР с <b>${first}</b></span>` : ""}<span><b>${ev.length}</b> ${plural(ev.length, "решение", "решения", "решений")} КВХ</span>
         ${codes.length ? `<span><b>${codes.length}</b> ${plural(codes.length, "код", "кода", "кодов")} СМГР</span>` : ""}${nNo ? `<span class="no"><b>${nNo}</b> не согласовано</span>` : ""}</div></div>
     ${codes.length ? `<div class="kvh-codes"><div class="kvh-sub">Модель в Справочнике моделей грузовых вагонов (СМГР) — по изготовителям</div>
-      <div class="scroll-x"><table class="grid-table kvh-codes-t"><thead><tr><th>Код СМГР</th><th>Изготовитель</th><th>Выпуск</th></tr></thead>
+      <div class="scroll-x"><table class="grid-table kvh-codes-t"><thead><tr><th>Код СМГР</th><th>Изготовитель</th><th>Выпуск</th><th class="num">Мин. масса тары<br>в эксплуатации, т</th></tr></thead>
       <tbody>${codes.map(c => `<tr class="${c.code === String(v.smgrCode) ? "this" : ""}"><td class="mono"><b>${esc(c.code)}</b>${c.code === String(v.smgrCode) ? ` <span class="kvh-this">этот вагон</span>` : ""}</td>
-        <td>${esc(c.maker || (c.code === String(v.smgrCode) ? mfrFull(v.mfrId) : "—"))}</td><td>${kvhYears(c)}${c.to ? ` <span class="kvh-off">снят с производства</span>` : ""}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+        <td>${esc(c.maker || (c.code === String(v.smgrCode) ? mfrFull(v.mfrId) : "—"))}</td><td>${kvhYears(c)}${c.to ? ` <span class="kvh-off">снят с производства</span>` : ""}</td><td class="num">${c.tare != null ? fmtNum(c.tare) : "—"}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
     <div class="kvh-sub" style="margin-top:22px">Решения Комиссии вагонного хозяйства — от новых к старым</div>
     <div class="kvh-filters">${KVH_FILTERS.map(([id, label, fn]) => { const n = ev.filter(fn).length; return n || id === "all" ? `<button class="chip-btn${kvhState.filter === id ? " on" : ""}${id === "no" ? " red" : ""}" onclick="kvhState.filter='${id}'; kvhState.all=false; renderKvh(VAGON_BY_ID.get('${v.id}'), KVH)">${label} <span>${n}</span></button>` : ""; }).join("")}</div>
     <div class="kvh-line">${evHTML || `<p class="no-data">нет решений этого вида</p>`}</div>

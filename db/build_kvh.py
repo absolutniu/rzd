@@ -8,6 +8,8 @@
   events — решения, по заседанию от новых к старым. Строки одного пункта протокола с одинаковой сутью
            (без скобок) — одно событие со списком изготовителей и кодов: КВХ часто одним пунктом вносит
            параметр сразу для 7 изготовителей модели.
+Мин. масса тары в эксплуатации по коду СМГР (codes[].tare): из sources/min_tare.xlsx, для кодов, которых
+там нет, — из последнего решения КВХ с этим кодом.
 Разработчик и изготовитель берутся из скобок в тексте решения: «(разработчик X, изготовитель Y)»,
 «(разработчик и изготовитель X)».
 
@@ -22,6 +24,8 @@ import openpyxl
 
 BASE = Path(__file__).parent
 SRC = BASE / "sources" / "kvh_decisions.xlsx"
+# «Вагон - ТУ - СМГР»: ID вагона, модель, ТУ, код модели СМГР, Min. масса тары в эксплуатации (т | «нет» | «нет в СМГР»)
+TARE_SRC = BASE / "sources" / "min_tare.xlsx"
 OUT = BASE.parent / "docs" / "data" / "kvh.json"
 MONTHS = {m: i for i, m in enumerate(["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа",
                                       "сентября", "октября", "ноября", "декабря"], 1)}
@@ -100,6 +104,16 @@ def main():
             "note": clean(note) or None,
         })
 
+    # мин. масса тары по коду СМГР (файл «Вагон - ТУ - СМГР») и код самого вагона
+    tare_by_code, own_code = {}, {}
+    if TARE_SRC.exists():
+        for r in openpyxl.load_workbook(TARE_SRC, read_only=True, data_only=True).worksheets[0].iter_rows(min_row=2, values_only=True):
+            if not r[0] or not num(r[3]):
+                continue
+            own_code[str(r[0]).strip()] = str(r[3]).strip()
+            if num(r[4]):
+                tare_by_code[str(r[3]).strip()] = num(r[4])
+
     out = {}
     for vid, rows in by_vagon.items():
         # коды СМГР: изготовитель и годы выпуска
@@ -132,6 +146,11 @@ def main():
         for e in events:  # компактнее: пустые поля не пишем
             for k in [k for k, v in e.items() if v in (None, [], "")]:
                 del e[k]
+        if own_code.get(vid) and own_code[vid] not in codes:   # код вагона есть в СМГР, но в решениях КВХ не упомянут
+            codes[own_code[vid]] = {"code": own_code[vid], "maker": None, "from": None, "to": None}
+        for c in codes.values():
+            c["tare"] = tare_by_code.get(c["code"]) or next(
+                (e["tare"] for e in events if e.get("tare") and any(m.get("code") == c["code"] for m in e.get("makers", []))), None)
         out[vid] = {"codes": sorted(codes.values(), key=lambda c: (c["from"] or 9999, int(c["code"]))), "events": events}
 
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

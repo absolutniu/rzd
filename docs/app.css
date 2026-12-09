@@ -299,6 +299,8 @@ table.grid-table td.stamp { white-space: nowrap; color: var(--ink-soft); }
 .kvh-sub { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); font-weight: 600; margin: 16px 0 8px; }
 .kvh-codes-t td { font-size: 13px; }
 .kvh-codes-t tr.this td { background: var(--accent-soft); }
+.kvh-codes-t .num { text-align: right; white-space: nowrap; }
+.kvh-codes-t th.num { white-space: normal; line-height: 1.3; }
 .kvh-this { font-family: var(--sans, inherit); font-size: 11px; font-weight: 700; color: var(--accent); margin-left: 6px; white-space: nowrap; }
 .kvh-off { font-size: 11.5px; color: var(--ink-faint); margin-left: 6px; white-space: nowrap; }
 .kvh-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

@@ -299,11 +299,9 @@ function depotPanelHTML(d) {
         <dl class="spec-table">
           <div class="row"><dt>Дорога</dt><dd>${esc(railway || "—")}</dd></div>
           <div class="row"><dt>Клеймо депо</dt><dd>${esc(d.stamp_code || "—")}${stampOff(d) ? ` <span class="stamp-off">клеймо ${esc(d.stamp_status.toLowerCase())}о</span>` : ""}</dd></div>
-          ${d.cert_number ? `<div class="row"><dt>Свидетельство РС ФЖТ</dt><dd>${d.cert_url ? `<a href="${esc(d.cert_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">№ ${esc(d.cert_number)}</a>` : `№ ${esc(d.cert_number)}`}${d.cert_valid_until ? `, до ${fmtDate(d.cert_valid_until)}` : ""}</dd></div>` : ""}
           <div class="row"><dt>Координаты</dt><dd>${coords}</dd></div>
           ${d.inn ? `<div class="row"><dt>ИНН</dt><dd>${esc(d.inn)}</dd></div>` : ""}
           ${d.address ? `<div class="row"><dt>Адрес производства</dt><dd style="font-family:inherit">${esc(d.address)}</dd></div>` : ""}
-          ${d.registration_date ? `<div class="row"><dt>Дата регистрации</dt><dd>${fmtDate(d.registration_date)}</dd></div>` : ""}
         </dl>
       </div>
     </div>

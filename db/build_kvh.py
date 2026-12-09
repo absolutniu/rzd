@@ -128,7 +128,7 @@ def main():
             e["note"] = e["note"] or r["note"]
             if r["tare"] is not None and e["tare"] != r["tare"]:
                 e["tare"] = e["tare"] if e["tare"] is not None else r["tare"]
-        events = sorted(ev.values(), key=lambda e: (-(e["n"] or 0), [int(x) if x.isdigit() else 0 for x in re.split(r"\D+", e["item"] or "") if x]))
+        events = sorted(ev.values(), key=lambda e: (-(e["n"] or 0), [-int(x) for x in re.split(r"\D+", e["item"] or "") if x]))  # внутри заседания — пункты по убыванию
         for e in events:  # компактнее: пустые поля не пишем
             for k in [k for k, v in e.items() if v in (None, [], "")]:
                 del e[k]

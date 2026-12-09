@@ -44,7 +44,7 @@ function renderMfrs() {
             <div class="full">${esc(m.full_name)}</div>
             ${mfrLogoHTML(m)}
             <div class="models">${pl(n, "модель", "модели", "моделей")}</div>
-            ${b25(m) ? `<div class="b25">${axleBadge("Есть компетенции по производству вагонов 25 тс")}<span>есть компетенции по производству вагонов 25 тс</span></div>` : ""}
+            ${b25(m) ? `<div class="b25"><span>есть компетенции по производству вагонов 25 тс</span></div>` : ""}
           </a>`).join("") : `<div class="empty-state">Нет предприятий с такими параметрами</div>`}</div>
       </div>
       ${applied.length ? `<aside style="width:250px">${appliedHTML(applied, "mfrState.comp.clear(); mfrState.types.clear(); renderMfrs()")}</aside>` : ""}
@@ -112,7 +112,7 @@ function renderMfr(params) {
       <div class="bcard c5" style="text-align:left">
         <h3 style="font-size:23px;line-height:1.3">${esc(m.full_name)}</h3>
         ${mfrLogoHTML(m, "lg")}
-        ${b25(m) ? `<div class="b25-big">${axleBadge()}<span>есть компетенции по<br>производству вагонов 25 тс</span></div>` : ""}
+        ${b25(m) ? `<div class="b25-big"><span>есть компетенции по<br>производству вагонов 25 тс</span></div>` : ""}
         ${parent ? `<p class="caption" style="text-align:center">входит в <a href="#/mfr/${parent.id}">${esc(parent.full_name)}</a></p>` : ""}
       </div>
       <div class="c3 bstack">

@@ -190,8 +190,77 @@ function renderVagon(params) {
         <h3>Запчасти для ремонта</h3>
         ${partsLinksHTML(v)}
       </div>
+      <div class="bcard c12 kvh" id="kvh-box"><h3>История модели</h3><p class="no-data">загружаем решения КВХ…</p></div>
     </div>
   </div>`;
+  kvhState.filter = "all"; kvhState.all = false;
+  loadKvh().then(d => { if (location.hash.startsWith(`#/vagon/${v.id}`)) renderKvh(v, d); })
+    .catch(() => { const b = $("kvh-box"); if (b) b.innerHTML = `<h3>История модели</h3><p class="no-data">не удалось загрузить решения КВХ</p>`; });
+}
+
+/* ---------- История модели: решения Комиссии вагонного хозяйства (docs/data/kvh.json, db/build_kvh.py) ----------
+   «Биография» модели: коды в Справочнике моделей грузовых вагонов (СМГР) по изготовителям с годами выпуска и лента
+   решений КВХ — согласование и изменения ТУ, внесение в СМГР, новые изготовители, изменения параметров. */
+let KVH = null;
+const kvhState = { filter: "all", all: false };
+const loadKvh = () => KVH ? Promise.resolve(KVH) : fetch("data/kvh.json").then(r => r.json()).then(d => (KVH = d));
+const KVH_KIND = { tu: "Согласование ТУ", notice: "Изменение ТУ", smgr_new: "Внесение в СМГР", maker: "Новый изготовитель",
+                   smgr: "Изменение в СМГР", paint: "Окраска", class: "Классификатор" };
+const KVH_FILTERS = [
+  ["all", "Все", () => true],
+  ["tu", "ТУ и извещения", e => e.kind === "tu" || e.kind === "notice"],
+  ["smgr", "Справочник СМГР", e => ["smgr_new", "smgr", "class", "paint"].includes(e.kind)],
+  ["maker", "Изготовители", e => e.kind === "maker"],
+  ["no", "Не согласовано", e => e.status === "no"],
+];
+const kvhYears = c => c.from ? (c.to ? `${c.from}–${c.to}` : `с ${c.from}`) : (c.to ? `по ${c.to}` : "—");
+
+function renderKvh(v, data) {
+  const box = $("kvh-box");
+  if (!box) return;
+  const rec = data[v.id];
+  if (!rec || !rec.events.length) { box.innerHTML = `<h3>История модели</h3><p class="no-data">решения Комиссии вагонного хозяйства по модели не внесены</p>`; return; }
+  const ev = rec.events, codes = rec.codes;
+  const first = Math.min(...[...codes.map(c => c.from), ...ev.map(e => e.year)].filter(Boolean));
+  const nNo = ev.filter(e => e.status === "no").length;
+  const flt = KVH_FILTERS.find(f => f[0] === kvhState.filter) || KVH_FILTERS[0];
+  const list = ev.filter(flt[2]);
+  const shown = kvhState.all ? list : list.slice(0, 8);
+  let lastYear = null;
+  const evHTML = shown.map(e => {
+    const yr = e.year !== lastYear ? `<div class="kvh-year">${e.year || "—"}</div>` : "";
+    lastYear = e.year;
+    const notice = e.kind === "notice" ? e.doc.replace(/\s*об изменении ТУ\s*$/i, "") : "";
+    const makers = e.makers || [];
+    const chips = [
+      e.dev ? `<span class="kvh-chip"><i>разработчик</i> ${esc(e.dev)}</span>` : "",
+      makers.length === 1 && makers[0].name ? `<span class="kvh-chip"><i>изготовитель</i> ${esc(makers[0].name)}${makers[0].code ? ` <b class="mono">код ${esc(makers[0].code)}</b>` : ""}</span>` : "",
+      makers.length === 1 && !makers[0].name && makers[0].code ? `<span class="kvh-chip"><i>код СМГР</i> <b class="mono">${esc(makers[0].code)}</b></span>` : "",
+      e.tare != null ? `<span class="kvh-chip"><i>мин. масса тары в эксплуатации</i> ${fmtNum(e.tare)} т</span>` : "",
+      makers.length === 1 && (makers[0].from || makers[0].to) ? `<span class="kvh-chip"><i>выпуск</i> ${kvhYears(makers[0])}${makers[0].to ? " · снят" : ""}</span>` : "",
+    ].join("");
+    const many = makers.length > 1 ? `<div class="kvh-makers"><span class="k">для ${pl(makers.length, "изготовителя", "изготовителей", "изготовителей")}:</span>
+      ${makers.map(m => `<span class="kvh-chip">${esc(m.name || "—")}${m.code ? ` <b class="mono">${esc(m.code)}</b>` : ""}</span>`).join("")}</div>` : "";
+    return `${yr}<div class="kvh-ev ${e.status || ""}">
+      <div class="kvh-head"><span class="kvh-kind k-${e.kind}">${KVH_KIND[e.kind] || "Решение"}</span>
+        ${e.status === "no" ? `<span class="kvh-st no">✕ не согласовано</span>` : e.status === "ok" ? `<span class="kvh-st ok">✓ согласовано</span>` : ""}</div>
+      <div class="kvh-text${e.text.length > 260 ? " clamp" : ""}"${e.text.length > 260 ? ` title="развернуть" onclick="this.classList.toggle('clamp')"` : ""}>${esc(e.text)}</div>
+      <div class="kvh-meta">${e.n ? `${e.n}-е заседание КВХ` : "КВХ"}${e.date ? ` · ${esc(e.date)}` : ""}${e.item ? ` · п. ${esc(e.item)}` : ""}${notice ? ` · ${esc(notice)}` : ""}</div>
+      ${chips ? `<div class="kvh-chips">${chips}</div>` : ""}${many}
+      ${e.note ? `<div class="kvh-note ${e.status === "no" ? "no" : ""}"><b>${e.status === "no" ? "Причина" : "Примечание"}:</b> ${esc(e.note)}</div>` : ""}
+    </div>`;
+  }).join("");
+  box.innerHTML = `<div class="kvh-top"><h3>История модели</h3>
+      <div class="kvh-sum">${isFinite(first) ? `<span>в СМГР с <b>${first}</b></span>` : ""}<span><b>${ev.length}</b> ${plural(ev.length, "решение", "решения", "решений")} КВХ</span>
+        ${codes.length ? `<span><b>${codes.length}</b> ${plural(codes.length, "код", "кода", "кодов")} СМГР</span>` : ""}${nNo ? `<span class="no"><b>${nNo}</b> не согласовано</span>` : ""}</div></div>
+    ${codes.length ? `<div class="kvh-codes"><div class="kvh-sub">Модель в Справочнике моделей грузовых вагонов (СМГР) — по изготовителям</div>
+      <div class="scroll-x"><table class="grid-table kvh-codes-t"><thead><tr><th>Код СМГР</th><th>Изготовитель</th><th>Выпуск</th></tr></thead>
+      <tbody>${codes.map(c => `<tr class="${c.code === String(v.smgrCode) ? "this" : ""}"><td class="mono"><b>${esc(c.code)}</b>${c.code === String(v.smgrCode) ? ` <span class="kvh-this">этот вагон</span>` : ""}</td>
+        <td>${esc(c.maker || (c.code === String(v.smgrCode) ? mfrFull(v.mfrId) : "—"))}</td><td>${kvhYears(c)}${c.to ? ` <span class="kvh-off">снят с производства</span>` : ""}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+    <div class="kvh-sub" style="margin-top:22px">Решения Комиссии вагонного хозяйства — от новых к старым</div>
+    <div class="kvh-filters">${KVH_FILTERS.map(([id, label, fn]) => { const n = ev.filter(fn).length; return n || id === "all" ? `<button class="chip-btn${kvhState.filter === id ? " on" : ""}${id === "no" ? " red" : ""}" onclick="kvhState.filter='${id}'; kvhState.all=false; renderKvh(VAGON_BY_ID.get('${v.id}'), KVH)">${label} <span>${n}</span></button>` : ""; }).join("")}</div>
+    <div class="kvh-line">${evHTML || `<p class="no-data">нет решений этого вида</p>`}</div>
+    ${list.length > shown.length ? `<button class="more-link" onclick="kvhState.all=true; renderKvh(VAGON_BY_ID.get('${v.id}'), KVH)">показать всю историю (${list.length})</button>` : ""}`;
 }
 
 /* ---------- Карточка вагона по СМГР: #/smgr/W001 — подраздел в подготовке (заработает после дополнения

@@ -44,6 +44,9 @@ def name(m):  # как в export_poster_refs.py
 
 
 cut = {int(p.name.split("_")[0]): p for p in CUT.glob("*.png") if p.name.split("_")[0].isdigit()}
+# С №055 генератор выдаёт прозрачные PNG напрямую.
+for path in CUT.parent.glob("poster_???.png"):
+    cut[int(path.stem.split("_")[1])] = path
 (OUT / "thumb").mkdir(parents=True, exist_ok=True)
 for old in list(OUT.glob("*.webp")) + list((OUT / "thumb").glob("*.webp")):
     old.unlink()  # рисунки собираются заново: не оставляем файлов, которых нет в manifest
@@ -54,6 +57,12 @@ def put(n, vids):
     global used
     num = f"{n:02d}"
     im = Image.open(cut[n]).convert("RGBA")
+    if n >= 55:
+        bounds = im.getchannel("A").point(lambda x: 255 if x > 96 else 0).getbbox()
+        if not bounds:
+            raise ValueError(cut[n])
+        x, y, w, h = bounds
+        im = im.crop((max(x-8,0), max(y-8,0), min(w+8,im.width), min(h+8,im.height)))
     for size, path in ((1000, OUT / f"{num}.webp"), (420, OUT / "thumb" / f"{num}.webp")):
         k = min(1, size / im.width)
         im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(path, "WEBP", quality=86, method=6)
@@ -74,10 +83,10 @@ with open(LIST, encoding="utf-8-sig") as f:
             print(f"{row['№']}: вагонов с моделью {row['Модель на фото']} — {len(hits)}")
         put(int(row["№"]), hits)
 # постеры 055…: по одному на модель (пачки exports/photos_without_poster)
-if REST_LIST.exists():
-    with open(REST_LIST, encoding="utf-8-sig") as f:
+for source in (REST_LIST, ROOT / "exports/web_refs/список.csv"):
+    with open(source, encoding="utf-8-sig") as f:
         for row in csv.DictReader(f, delimiter=";"):
-            if int(row["№"]) in cut:
+            if row["№"] and int(row["№"]) in cut:
                 put(int(row["№"]), [row["id вагона"]])
 # вручную: модели без фото — рисунок с постера номер N (модель -> номер постера)
 LIKE = {"25-1236": 26}  # вагон для техуглерода РМ Рейл -> постер хоппера для цемента РМ Рейл (замечание 16.11.2026)

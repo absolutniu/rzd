@@ -163,6 +163,7 @@ const FIELD_ORDER = Object.keys(FIELD_LABELS);
    ============================================================ */
 // имена, а не ссылки: функции страниц объявлены в js/*.js, которые грузятся после этого файла
 const VIEWS = {
+  protocols: "renderProtocols",
   "": "renderHub", catalog: "renderCatalogRoute", vagon: "renderVagon", mfrs: "renderMfrs", mfr: "renderMfr", cargo: "renderCargoPage",
   depots: "renderDepotsRoute", depot: "renderDepotsRoute", parts: "renderPartsRoute", compare: "renderCompare",
   nearest: "renderNearest", new: "renderNew", about: "renderAbout", contacts: "renderContacts", smgr: "renderSmgr",
@@ -184,6 +185,7 @@ function route() {
   hideSearchSuggest();
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === sectionId));
   $("nav-new").classList.toggle("active", name === "new");
+  $("nav-protocols").classList.toggle("active", name === "protocols");
   $("nav-nearest").classList.toggle("active", name === "nearest");
   $("nav-compare").classList.toggle("active", name === "compare");
   const group = VIEW_SECTION[name] || name; // depots и depot — одна страница

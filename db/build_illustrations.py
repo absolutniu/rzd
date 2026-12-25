@@ -15,6 +15,7 @@ export_catalog.py добавляет вагонам поля illustration / illu
 """
 import csv
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -48,14 +49,22 @@ cut = {int(p.name.split("_")[0]): p for p in CUT.glob("*.png") if p.name.split("
 for path in CUT.parent.glob("poster_???.png"):
     cut[int(path.stem.split("_")[1])] = path
 (OUT / "thumb").mkdir(parents=True, exist_ok=True)
-for old in list(OUT.glob("*.webp")) + list((OUT / "thumb").glob("*.webp")):
-    old.unlink()  # рисунки собираются заново: не оставляем файлов, которых нет в manifest
+incremental = "--incremental" in sys.argv
 manifest, used = {}, 0
 
 
 def put(n, vids):
     global used
     num = f"{n:02d}"
+    paths = [(1000, OUT / f"{num}.webp"), (420, OUT / "thumb" / f"{num}.webp")]
+    if not incremental or any(not p.exists() or p.stat().st_mtime < cut[n].stat().st_mtime for _,p in paths):
+        convert(n, paths)
+    for vid in vids:
+        manifest[vid] = {"src": f"illustrations/{num}.webp", "thumb": f"illustrations/thumb/{num}.webp"}
+    used += 1
+
+
+def convert(n, paths):
     im = Image.open(cut[n]).convert("RGBA")
     if n >= 55:
         bounds = im.getchannel("A").point(lambda x: 255 if x > 96 else 0).getbbox()
@@ -63,12 +72,9 @@ def put(n, vids):
             raise ValueError(cut[n])
         x, y, w, h = bounds
         im = im.crop((max(x-8,0), max(y-8,0), min(w+8,im.width), min(h+8,im.height)))
-    for size, path in ((1000, OUT / f"{num}.webp"), (420, OUT / "thumb" / f"{num}.webp")):
+    for size, path in paths:
         k = min(1, size / im.width)
         im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(path, "WEBP", quality=86, method=6)
-    for vid in vids:
-        manifest[vid] = {"src": f"illustrations/{num}.webp", "thumb": f"illustrations/thumb/{num}.webp"}
-    used += 1
 
 
 # постеры 01–54: рисунок только у модели, с фото которой он нарисован («Модель на фото»)

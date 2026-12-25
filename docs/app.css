@@ -823,3 +823,44 @@ select.text-input { appearance: none; background-image: linear-gradient(45deg, t
 .mfr-logo.img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .mfr-logo.img { width: 176px; height: 78px; }
 .mfr-logo.img.lg { width: 260px; height: 120px; padding: 12px 16px; }
+
+/* Архив заседаний */
+.archive { padding-bottom:60px }
+.ar-search,.ar-item { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px }
+.ar-search { margin:20px 0 30px }
+.ar-line,.ar-hints,.ar-filters,.ar-pages { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+.ar-line input { flex:1; min-width:130px; font-size:16px }
+.ar-hints { color:var(--ink-soft); font-size:13px; margin:12px 0 20px }
+.ar-hints button,.ar-filters button,.ar-item a { color:var(--accent2); font-weight:600 }
+.ar-hints button,.ar-filters button { background:none; border:none; padding:0; cursor:pointer }
+.ar-hints button:hover,.ar-filters button:hover,.ar-item a:hover { text-decoration:underline }
+.ar-filters { padding-top:16px; border-top:1px solid var(--line); align-items:end }
+.ar-filters label { flex:1 1 auto; font-size:13px; color:var(--ink-soft) }
+.ar-filters input,.ar-filters select { display:block; margin-top:5px; background:var(--panel-sunken); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px; font-size:14px; width:100% }
+.ar-filters input { width:80px }
+.ar-filters button { padding:10px }
+.archive h2 { font:600 22px var(--display); margin-bottom:15px }
+.ar-list { display:grid; gap:12px }
+.ar-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)) }
+.ar-item { font-weight:600; color:var(--ink); line-height:1.55; min-width:0; overflow-wrap:anywhere }
+.ar-item:hover { border-color:var(--accent2) }
+.ar-item small { display:block; color:var(--ink-soft); font-weight:400; margin-top:12px }
+.ar-item a { margin-left:12px; white-space:nowrap; font-size:14px }
+.ar-tag { color:var(--accent); background:var(--accent-soft); padding:4px 9px; border-radius:6px; margin-right:6px; font-size:13px }
+.ar-tag.sjd { color:var(--accent2); background:var(--accent2-soft) }
+.ar-item details { margin-top:12px; font-weight:400 }
+.ar-item summary { cursor:pointer; color:var(--ink-soft) }
+.ar-item summary::marker { color:var(--accent2) }
+.ar-item details[open] summary span { display:none }
+.ar-item details[open] summary::after { content:"Свернуть" }
+.ar-item p { margin:10px 0; max-width:95ch }
+.archive mark { background:#ffe2a2; color:#332000; border-radius:3px }
+.ar-pages { justify-content:center; margin-top:20px; font-size:14px }
+.ar-pages button:disabled { opacity:.45; cursor:default }
+@media(max-width:600px){
+  nav.top-nav { flex-wrap:wrap; justify-content:center; margin:auto }
+  nav.top-nav a { font-size:13px; padding:7px }
+  .ar-item,.ar-search { padding:14px }
+  .ar-filters label { flex-grow:1 }
+  .ar-item a { display:block; margin:8px 0 0 }
+}

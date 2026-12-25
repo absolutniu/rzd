@@ -49,4 +49,6 @@ for p in sorted((Path(sys.argv[1]) if len(sys.argv)>1 else out).rglob("*.pdf")):
     docs.append(dict(kind=kind,n=n,year=year,file=file,pages=pages,ocr=ocr))
 assert len({d["file"] for d in docs}) == len(docs)
 (out/"pages.json").write_text(json.dumps(docs,ensure_ascii=False), encoding="utf8")
+index = [dict(kind=d["kind"], n=d["n"], year=d["year"], file=d["file"], count=len(d["pages"])) for d in docs]
+(out/"index.json").write_text(json.dumps(index,ensure_ascii=False), encoding="utf8")
 print(len(docs),sum(len(d["pages"]) for d in docs))

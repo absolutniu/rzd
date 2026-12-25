@@ -60,7 +60,7 @@ onmessage = async ({data:f}) => {
   last = f.id;
   try {
     if (!f.more) {
-      const docs = await read('pages');
+      const docs = await read(f.q && f.scope!=='units' ? 'pages' : 'index');
       const decisions = f.scope === 'units' && f.q ? await read('decisions') : null;
       if (last !== f.id) return;
       const query = compileQuery(f.q, f.mode);
@@ -85,7 +85,7 @@ onmessage = async ({data:f}) => {
           if (!hits.length) return;
         }
         const {kind,n,file,year,ocr} = doc;
-        rows.push({kind,n,file,year,page,label,ctx,text,hits,ocr:ocr?.includes(page),count:doc.pages.length});
+        rows.push({kind,n,file,year,page,label,ctx,text,hits,ocr:ocr?.includes(page),count:doc.count || doc.pages.length});
       };
       for (const doc of docs) {
         const kind = f.scope==='units' ? 'КВХ' : f.scope;

@@ -7,6 +7,7 @@ function renderProtocols() {
     <form class="ar-search">
       <div class="ar-line"><input class="text-input" name="q" type="search" aria-label="Поиск по протоколам" maxlength="160" placeholder="Модель вагона, документ или слова из решения"><button class="btn">Найти</button></div>
       <div class="ar-hints">Например ${["12-132","РД 32 ЦВ 052-2009","капитальный ремонт","160 тыс. км"].map(x=>`<button type="button">${x}</button>`).join("")}</div>
+      <button type="button" class="ar-toggle" aria-expanded="false">Фильтры и сортировка</button>
       <div class="ar-filters">
         <label>Область поиска<select name="scope"><option value="">Все страницы</option><option>КВХ</option><option>СЖД</option><option value="units">Решения КВХ по пунктам</option></select></label>
         <label>Совпадение<select name="mode"><option value="words">Все слова</option><option value="phrase">Точная фраза</option></select></label>
@@ -23,6 +24,8 @@ function renderProtocols() {
   const form = view.querySelector("form"), controls=form.elements;
   const status = view.querySelector("h2"), list=view.querySelector(".ar-list"), pager=view.querySelector(".ar-pages");
   const worker = new Worker("js/protocol-worker.js");
+  const toggle = form.querySelector(".ar-toggle");
+  toggle.onclick=()=>toggle.setAttribute("aria-expanded",String(toggle.getAttribute("aria-expanded")!=="true"));
   let id=0, query="";
   function search(start=0) {
     const f=Object.fromEntries(new FormData(form));
@@ -62,8 +65,18 @@ function renderProtocols() {
       return `<article class="ar-item"><div>${title} ${r.label?" · "+esc(r.label):""} ${r.ocr?" · OCR":""}
         <a href="${url}" target="_blank" rel="noopener">Стр. ${r.page} · PDF ↗</a></div>
         <details><summary><span>${a?"…":""}${mark(r,a,b)}${b<r.text.length?"…":""}</span></summary>
-        <p>${mark(r)}</p>${r.ctx?`<small>${esc(r.ctx)}</small>`:""}</details></article>`;
+        <p>${mark(r)}</p>${r.ctx?`<small>${esc(r.ctx)}</small>`:""}
+        <button type="button" class="btn ar-preview" data-url="${url}">Показать оригинал</button></details></article>`;
     }).join("");
+    list.querySelectorAll(".ar-preview").forEach(button=>button.onclick=()=>{
+      const frame=button.nextElementSibling;
+      if (frame) { frame.remove(); button.textContent="Показать оригинал"; return; }
+      const pdf=document.createElement("iframe");
+      pdf.title="Оригинал протокола";
+      pdf.src=button.dataset.url;
+      button.after(pdf);
+      button.textContent="Скрыть оригинал";
+    });
     if(d.total>15){
       pager.innerHTML=`<button class="btn" ${!d.start?"disabled":""}>Назад</button> ${d.start+1}–${d.start+d.rows.length} из ${d.total} <button class="btn" ${d.start+15>=d.total?"disabled":""}>Далее</button>`;
       pager.querySelectorAll("button").forEach((el,i)=>el.onclick=()=>{search(d.start+(i?15:-15));status.scrollIntoView({block:"center"});});

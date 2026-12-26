@@ -30,11 +30,11 @@ function compileQuery(raw,mode='words'){
    let pat=q.split(/\s*-\s*/).map(escRE).join('\\s*-\\s*');
    return {type:'Точное обозначение',re:new RegExp('(?<![\\p{L}\\p{N}-])'+pat+'(?![\\p{L}\\p{N}-])','gu')};
  }
+ if(mode==='phrase')return {type:'Точная фраза',re:new RegExp('(?<![\\p{L}\\p{N}])'+q.split(/\s+/).map(escRE).join('\\s+')+'(?![\\p{L}\\p{N}])','gu')};
  let doc=q.match(/^рд\s*(\d+)\s*ц[вb]\s*(\d+)\s*-\s*(\d{2,4})$/u);
  if(doc){return {type:'Обозначение РД (варианты пробелов и дефиса)',re:new RegExp('(?<![\\p{L}\\p{N}])рд\\s*'+doc[1]+'\\s*ц[вb]\\s*'+doc[2]+'\\s*-\\s*'+doc[3]+'(?![\\p{L}\\p{N}-])','gu')};}
  let param=q.match(/^(\d+)\s*тыс\.?\s*(?:км|километр[а-я]*)$/u);
  if(param){let n=param[1];return {type:'Числовой параметр (тыс. км / километров)',re:new RegExp('(?<![\\p{L}\\p{N}])(?<!\\d )'+n+'(?:\\s*тыс(?:\\.|яч[а-я]*)?\\s*|\\s*000\\s*)(?:км|километр[а-я]*)(?![\\p{L}\\p{N}])','gu')};}
- if(mode==='phrase')return {type:'Точная фраза',re:new RegExp('(?<![\\p{L}\\p{N}])'+q.split(/\s+/).map(escRE).join('\\s+')+'(?![\\p{L}\\p{N}])','gu')};
  let ws=words(q).map(w=>stemRu(w.v));return {type:'Все слова в одном фрагменте (словоформы)',stems:[...new Set(ws)]};
 }
 function findMatches(text,compiled){

@@ -867,6 +867,8 @@ select.text-input { appearance: none; background-image: linear-gradient(45deg, t
 
 a.ar-item { text-decoration:none }
 .ar-item iframe { display:block; width:100%; height:70vh; border:0; margin-top:12px }
+.ar-exact { display:flex; align-items:center; gap:8px; width:fit-content; cursor:pointer; font-size:14px; margin:0 0 14px }
+.ar-exact input { width:17px; height:17px; margin:0; accent-color:var(--accent); cursor:pointer }
 .ar-toggle { display:none }
 @media(max-width:600px){
   .ar-toggle { display:block; font-size:14px; color:var(--accent2); font-weight:600; background:none; border:0; padding:0 }

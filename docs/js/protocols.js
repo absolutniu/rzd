@@ -7,10 +7,10 @@ function renderProtocols() {
     <form class="ar-search">
       <div class="ar-line"><input class="text-input" name="q" type="search" aria-label="Поиск по протоколам" maxlength="160" placeholder="Модель вагона, документ или слова из решения"><button class="btn">Найти</button></div>
       <div class="ar-hints">Например ${["12-132","РД 32 ЦВ 052-2009","капитальный ремонт","160 тыс. км"].map(x=>`<button type="button">${x}</button>`).join("")}</div>
+      <label class="ar-exact"><input type="checkbox" name="mode" value="phrase">Точное вхождение</label>
       <button type="button" class="ar-toggle" aria-expanded="false">Фильтры и сортировка</button>
       <div class="ar-filters">
         <label>Область поиска<select name="scope"><option value="">Все страницы</option><option>КВХ</option><option>СЖД</option><option value="units">Решения КВХ по пунктам</option></select></label>
-        <label>Совпадение<select name="mode"><option value="words">Все слова</option><option value="phrase">Точная фраза</option></select></label>
         <label>Год<select name="year"><option value="">Все годы</option>${Array.from({length:24},(_,i)=>`<option>${2026-i}</option>`).join("")}</select></label>
         <label>№ от<input type="number" min="1" max="999" name="from" placeholder="30"></label>
         <label>№ до<input type="number" min="1" max="999" name="to" placeholder="84"></label>

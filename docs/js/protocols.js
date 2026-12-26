@@ -5,17 +5,30 @@ function renderProtocols() {
   <div class="wrap archive">
     ${crumbsHTML([["Главная","#/"],["Протоколы",null]])}
     <form class="ar-search">
-      <div class="ar-line"><input class="text-input" name="q" type="search" aria-label="Поиск по протоколам" maxlength="160" placeholder="Модель вагона, документ или слова из решения"><button class="btn">Найти</button></div>
-      <div class="ar-hints">Например ${["12-132","РД 32 ЦВ 052-2009","капитальный ремонт","160 тыс. км"].map(x=>`<button type="button">${x}</button>`).join("")}</div>
-      <label class="ar-exact"><input type="checkbox" name="mode" value="phrase">Точное вхождение</label>
-      <button type="button" class="ar-toggle" aria-expanded="false">Фильтры и сортировка</button>
-      <div class="ar-filters">
+      <div class="ar-line">
+        <div class="ar-query">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input name="q" type="search" aria-label="Поиск по протоколам" maxlength="160" placeholder="Поиск по протоколам">
+        </div>
+        <label class="ar-exact"><input type="checkbox" name="mode" value="phrase">Точное вхождение</label>
+        <button class="btn" type="submit">Найти</button>
+        <button type="button" class="ar-toggle" aria-controls="ar-filters" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Фильтры<span></span>
+        </button>
+      </div>
+      <div class="ar-hints">${["12-132","РД 32 ЦВ 052-2009","капитальный ремонт","160 тыс. км"].map(x=>`<button type="button">${x}</button>`).join("")}</div>
+      <div class="ar-filters" id="ar-filters">
         <label>Область поиска<select name="scope"><option value="">Все страницы</option><option>КВХ</option><option>СЖД</option><option value="units">Решения КВХ по пунктам</option></select></label>
         <label>Год<select name="year"><option value="">Все годы</option>${Array.from({length:24},(_,i)=>`<option>${2026-i}</option>`).join("")}</select></label>
-        <label>№ от<input type="number" min="1" max="999" name="from" placeholder="30"></label>
-        <label>№ до<input type="number" min="1" max="999" name="to" placeholder="84"></label>
-        <label>Порядок<select name="order"><option value="new">Сначала новые</option><option value="old">Сначала ранние</option></select></label>
-        <button type="reset">Сбросить</button>
+        <fieldset><legend>Номер протокола</legend>
+          <div class="ar-range">
+            <input aria-label="Номер от" type="number" min="1" max="999" name="from" placeholder="от 30">
+            <span>—</span>
+            <input aria-label="Номер до" type="number" min="1" max="999" name="to" placeholder="до 84">
+          </div>
+        </fieldset>
+        <label>Сортировка<select name="order"><option value="new">Сначала новые</option><option value="old">Сначала ранние</option></select></label>
+        <button type="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Сбросить</button>
       </div>
     </form>
     <h2 aria-live="polite"></h2>
@@ -29,6 +42,8 @@ function renderProtocols() {
   let id=0, query="";
   function search(start=0) {
     const f=Object.fromEntries(new FormData(form));
+    const count = [f.scope,f.year,f.from || f.to,f.order==="old"].filter(Boolean).length;
+    toggle.querySelector("span").textContent=count || "";
     query=f.q.trim();
     list.replaceChildren();
     pager.replaceChildren();

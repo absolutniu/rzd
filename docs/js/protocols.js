@@ -22,9 +22,9 @@ function renderProtocols() {
         <label>Год<select name="year"><option value="">Все годы</option>${Array.from({length:24},(_,i)=>`<option>${2026-i}</option>`).join("")}</select></label>
         <fieldset><legend>Номер протокола</legend>
           <div class="ar-range">
-            <input aria-label="Номер от" type="number" min="1" max="999" name="from" placeholder="От №">
+            <input aria-label="Номер от" type="number" min="1" max="999" name="protocolNumberFrom" autocomplete="off" placeholder="От №">
             <span>—</span>
-            <input aria-label="Номер до" type="number" min="1" max="999" name="to" placeholder="До №">
+            <input aria-label="Номер до" type="number" min="1" max="999" name="protocolNumberTo" autocomplete="off" placeholder="До №">
           </div>
         </fieldset>
         <label>Сортировка<select name="order"><option value="new">Сначала новые</option><option value="old">Сначала ранние</option></select></label>
@@ -41,16 +41,16 @@ function renderProtocols() {
   toggle.onclick=()=>toggle.setAttribute("aria-expanded",String(toggle.getAttribute("aria-expanded")!=="true"));
   let id=0, query="";
   function search(start=0) {
-    const f=Object.fromEntries(new FormData(form));
-    const count = [f.scope,f.year,f.from || f.to,f.order==="old"].filter(Boolean).length;
+    const {protocolNumberFrom: from, protocolNumberTo: to, ...f} = Object.fromEntries(new FormData(form));
+    const count = [f.scope,f.year,from || to,f.order==="old"].filter(Boolean).length;
     toggle.querySelector("span").textContent=count || "";
     query=f.q.trim();
     list.replaceChildren();
     pager.replaceChildren();
     id++;
-    if (+f.from > +(f.to||999)) {status.textContent="Проверьте диапазон номеров протоколов";return;}
+    if (+from > +(to||999)) {status.textContent="Проверьте диапазон номеров протоколов";return;}
     status.textContent=query?"Идёт поиск…":"Загрузка архива…";
-    worker.postMessage({...f,id,q:query,from:+f.from,to:+(f.to||999),old:f.order==="old",start,more:start>0});
+    worker.postMessage({...f,id,q:query,from:+from,to:+(to||999),old:f.order==="old",start,more:start>0});
   }
   form.onsubmit=e=>{e.preventDefault();search();};
   form.onchange=e=>{if(e.target.name!=="q")form.requestSubmit();};

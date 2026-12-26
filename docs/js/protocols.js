@@ -22,9 +22,9 @@ function renderProtocols() {
         <label>Год<select name="year"><option value="">Все годы</option>${Array.from({length:24},(_,i)=>`<option>${2026-i}</option>`).join("")}</select></label>
         <fieldset><legend>Номер протокола</legend>
           <div class="ar-range">
-            <input aria-label="Номер от" type="number" min="1" max="999" name="from" placeholder="от 30">
+            <input aria-label="Номер от" type="number" min="1" max="999" name="from" placeholder="От №">
             <span>—</span>
-            <input aria-label="Номер до" type="number" min="1" max="999" name="to" placeholder="до 84">
+            <input aria-label="Номер до" type="number" min="1" max="999" name="to" placeholder="До №">
           </div>
         </fieldset>
         <label>Сортировка<select name="order"><option value="new">Сначала новые</option><option value="old">Сначала ранние</option></select></label>

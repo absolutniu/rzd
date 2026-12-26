@@ -73,7 +73,7 @@ function renderProtocols() {
     status.textContent=!d.total?"Совпадений нет. Измените запрос или фильтры.":query?`Фрагментов — ${d.total} · Протоколов — ${d.docs}`:`Протоколы · ${d.docs}`;
     list.classList.toggle("ar-grid",!query);
     list.innerHTML=d.rows.map(r=>{
-      const url=`protocols/${r.file}#page=${r.page}`;
+      const url=`protocol.html?file=${encodeURIComponent(r.file)}&page=${r.page}`;
       const title=`<span class="ar-tag ${r.kind==="СЖД"?"sjd":""}">${r.kind}</span> № ${r.n} · ${r.year}`;
       if(!query)return `<a class="ar-item" href="${url}" target="_blank" rel="noopener">${title}<small>${r.count} стр. · PDF ↗</small></a>`;
       const a=Math.max(0,r.hits[0][0]-95),b=Math.min(r.text.length,r.hits[0][1]+175);
@@ -91,6 +91,7 @@ function renderProtocols() {
       pdf.src=button.dataset.url;
       button.after(pdf);
       button.textContent="Скрыть оригинал";
+      button.scrollIntoView({block:"center",behavior:"instant"});
     });
     if(d.total>15){
       pager.innerHTML=`<button class="btn" ${!d.start?"disabled":""}>Назад</button> ${d.start+1}–${d.start+d.rows.length} из ${d.total} <button class="btn" ${d.start+15>=d.total?"disabled":""}>Далее</button>`;

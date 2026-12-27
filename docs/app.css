@@ -378,11 +378,36 @@ table.grid-table td.stamp { white-space: nowrap; color: var(--ink-soft); }
 .hub-hero { text-align: center; margin-bottom: 44px; }
 .hub-hero h1 { font-family: var(--display); font-size: 34px; margin: 8px 0 0; }
 .hub-hero p { color: var(--ink-soft); font-size: 14.5px; max-width: 60ch; margin: 10px auto 0; }
+.hub-protocols {
+  display:flex; align-items:center; gap:20px; max-width:620px; margin:0 auto 36px;
+  padding:20px 24px; color:var(--ink); background:var(--panel); text-decoration:none;
+  border:2px solid var(--accent2); border-radius:18px; box-shadow:var(--shadow);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.hub-protocols strong { display:block; font-size:21px; font-weight:800 }
+.hub-protocols small { display:block; margin-top:5px; font-size:14px; color:var(--ink-soft); line-height:1.4 }
+.hub-protocols svg { flex:none; width:44px; color:var(--accent2) }
+.hub-protocols svg:last-child { width:26px; margin-left:auto }
+.hub-protocols:is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:var(--shadow-lg) }
+@media(max-width:640px) {
+  .hub-hero { margin-bottom:22px }
+  .hub-protocols { gap:10px; padding:16px 12px; margin:0 auto 26px; width:100% }
+  .hub-protocols strong { font-size:17px }
+  .hub-protocols small { font-size:13px }
+  .hub-protocols svg { width:32px }
+  .hub-protocols svg:last-child { width:20px }
+}
 .hub-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
 @media (max-width: 1050px) { .hub-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 640px) { .hub-grid { grid-template-columns: 1fr 1fr; } }
 .hub-tile { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: inherit; cursor: pointer; }
 .hub-tile h3 { font-size: 20px; margin: 0; font-weight: 800; letter-spacing: -.005em; }
+@media(max-width:640px) {
+  .hub-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px }
+  .hub-tile h3 { font-size:clamp(14px,4vw,18px); line-height:1.25; min-height:2.5em; overflow-wrap:anywhere }
+  .hub-tile .cap { overflow-wrap:anywhere }
+  .hub .hub-hero h1 { font-size:clamp(24px,7vw,32px) }
+}
 .hub-card {
   aspect-ratio: 5 / 6; border-radius: 18px; background: var(--panel); border: 2px solid var(--line);
   display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;

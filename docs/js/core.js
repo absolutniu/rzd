@@ -380,6 +380,14 @@ function renderHub() {
       <p>Характеристики, заводы, грузы, депо и запчасти — без беготни по справочникам. С чего начнём?</p>
       <div class="rail-rule" style="max-width:520px;margin:18px auto 0"></div>
     </div>
+    <a class="hub-protocols" href="#/protocols">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M25 4H8v37h15M25 4l10 10v5M25 4v10h10M14 14h5M14 21h11M14 28h5"/>
+        <circle cx="32" cy="31" r="9"/><path d="m39 38 6 6"/>
+      </svg>
+      <span><strong>Протоколы КВХ и СЖД</strong><small>Поиск по архиву за 2003–2026 годы</small></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </a>
     <div class="hub-grid">
       ${tiles.map(([q, href, cap, svg, cnt], i) => `<a class="hub-tile${i % 2 ? " alt" : ""}" href="${href}">
         <h3>${q}</h3>

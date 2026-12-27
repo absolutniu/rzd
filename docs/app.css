@@ -400,9 +400,6 @@ table.grid-table td.stamp { white-space: nowrap; color: var(--ink-soft); }
 .hub-tile:hover .hub-card svg { color: var(--accent); transform: scale(1.04); }
 .hub-tile.alt:hover .hub-card { border-color: var(--accent2); }
 .hub-tile.alt:hover .hub-card svg { color: var(--accent2); }
-.hub-tile[href="#/protocols"] .hub-card { background:var(--accent2-soft); border-color:transparent }
-.hub-tile[href="#/protocols"] .hub-card svg { color:var(--accent2) }
-.hub-tile[href="#/protocols"]:hover .hub-card { background:var(--accent2-soft-strong) }
 .hub-tile .cap { text-align: center; font-size: 16px; color: var(--ink); line-height: 1.35; }
 
 /* ===================== каталог ===================== */

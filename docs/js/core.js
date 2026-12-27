@@ -370,6 +370,10 @@ function renderHub() {
     ["Чем везти?", "#/catalog", "Грузовые вагоны<br>российского производства", `<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h56v20H4z"/><path d="M13 12v20M22 12v20M31 12v20M40 12v20M49 12v20" stroke-width="1" opacity=".5"/><circle cx="15" cy="36" r="3.6"/><circle cx="24" cy="36" r="3.6"/><circle cx="40" cy="36" r="3.6"/><circle cx="49" cy="36" r="3.6"/><path d="M1 41h62" stroke-width="1.2"/></svg>`, `${VAGONS.length} моделей`],
     ["Кто производит?", "#/mfrs", "Вагоностроительные<br>предприятия России", `<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 40V22l12 7v-7l12 7v-7l12 7V10h8v6h6v24z"/><path d="M2 40h60"/><path d="M14 34h4M26 34h4M38 34h4M50 30h4M50 35h4" stroke-width="1.2"/><path d="M44 10V5h4v5" stroke-width="1.2"/></svg>`, `${mainMfrs().length} предприятий`],
     ["Что везти?", "#/cargo", "Перечень грузов<br>для перевозки", `<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 4 12 14l20 10 20-10z"/><path d="M12 14v16l20 10 20-10V14"/><path d="M32 24v16"/><path d="m22 9 20 10" stroke-width="1.1" opacity=".6"/></svg>`, `${fmtNum(DATA.cargoTypes.length)} грузов`],
+    ["Какие решения?", "#/protocols", "Протоколы<br>КВХ и СЖД", `<svg viewBox="-8 0 64 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M25 4H8v37h15M25 4l10 10v5M25 4v10h10M14 14h5M14 21h11M14 28h5"/>
+        <circle cx="32" cy="31" r="9"/><path d="m39 38 6 6"/>
+      </svg>`, "105 протоколов"],
     ["Где ремонтировать?", "#/depots", "Ремонтные депо", `<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 41s12-11 12-20a12 12 0 0 0-24 0c0 9 12 20 12 20z"/><circle cx="32" cy="21" r="4.5"/><path d="M6 41h52" stroke-width="1.2"/><path d="M10 41l4-9M54 41l-4-9" stroke-width="1" opacity=".55"/></svg>`, `${DATA.depots.length} депо`],
     ["Чем ремонтировать?", "#/parts", "Запасные части<br>и комплектующие", `<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="26" r="11"/><circle cx="46" cy="26" r="11"/><circle cx="18" cy="26" r="3"/><circle cx="46" cy="26" r="3"/><path d="M21 26h22" stroke-width="3"/><path d="M8 26h-5M56 26h5" stroke-width="2.4"/></svg>`, `${DATA.bogies.length} тележек`],
   ];
@@ -380,14 +384,6 @@ function renderHub() {
       <p>Характеристики, заводы, грузы, депо и запчасти — без беготни по справочникам. С чего начнём?</p>
       <div class="rail-rule" style="max-width:520px;margin:18px auto 0"></div>
     </div>
-    <a class="hub-protocols" href="#/protocols">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M25 4H8v37h15M25 4l10 10v5M25 4v10h10M14 14h5M14 21h11M14 28h5"/>
-        <circle cx="32" cy="31" r="9"/><path d="m39 38 6 6"/>
-      </svg>
-      <span><strong>Протоколы КВХ и СЖД</strong><small>Поиск по архиву за 2003–2026 годы</small></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-    </a>
     <div class="hub-grid">
       ${tiles.map(([q, href, cap, svg, cnt], i) => `<a class="hub-tile${i % 2 ? " alt" : ""}" href="${href}">
         <h3>${q}</h3>

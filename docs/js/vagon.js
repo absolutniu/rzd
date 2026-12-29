@@ -121,6 +121,7 @@ function renderVagon(params) {
         ${v.modelNote ? `<div class="note">(${esc(v.modelNote)})</div>` : ""}
         <div class="vhero-media${wagonPicIsIll(v) ? " ill" : ""}">${wagonPic(v) ? `<img src="${wagonPic(v)}" alt="${esc(meta.name + " " + v.model)}">` : ICONS[v.typeId]}</div>
         <div class="vhero-foot">
+          ${saveButton(v.id)}
           ${v.axle25 ? axleBadge("Повышенная осевая нагрузка 25 тс").replace('class="axle-badge"', 'class="axle-badge lg"') : "<span></span>"}
           <a class="btn ghost sm smgr-btn" href="#/smgr/${v.id}">Карточка вагона по СМГР →</a>
           <label class="vcard-compare" style="border:none;padding:0"><input type="checkbox" data-cmp="${v.id}" ${compareSet.has(v.id) ? "checked" : ""} onchange="toggleCompare('${v.id}')"> добавить к сравнению</label>

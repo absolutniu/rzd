@@ -75,10 +75,11 @@ function renderProtocols() {
     list.innerHTML=d.rows.map(r=>{
       const url=`protocol.html?file=${encodeURIComponent(r.file)}&page=${r.page}`;
       const title=`<span class="ar-tag ${r.kind==="СЖД"?"sjd":""}">${r.kind}</span> № ${r.n} · ${r.year}`;
-      if(!query)return `<a class="ar-item" href="${url}" target="_blank" rel="noopener">${title}<small>${r.count} стр. · PDF ↗</small></a>`;
+      if(!query)return `<div class="ar-item"><a class="ac-document" href="${url}" target="_blank" rel="noopener">${title}<small>${r.count} стр. · PDF ↗</small></a>${saveButton(r.file+"#1")}</div>`;
       const a=Math.max(0,r.hits[0][0]-95),b=Math.min(r.text.length,r.hits[0][1]+175);
       return `<article class="ar-item"><div>${title} ${r.label?" · "+esc(r.label):""} ${r.ocr?" · OCR":""}
         <a href="${url}" target="_blank" rel="noopener">Стр. ${r.page} · PDF ↗</a></div>
+        ${saveButton(r.file+"#"+r.page)}
         <details><summary><span>${a?"…":""}${mark(r,a,b)}${b<r.text.length?"…":""}</span></summary>
         <p>${mark(r)}</p>${r.ctx?`<small>${esc(r.ctx)}</small>`:""}
         <button type="button" class="btn ar-preview" data-url="${url}">Показать оригинал</button></details></article>`;

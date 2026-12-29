@@ -47,12 +47,25 @@ function filteredDepots() {
   });
 }
 
+let depotListPosition = null;
 function renderDepotsRoute(params) {
+  const previous = depState.selected;
+  if (route.lastGroup !== "depots") depotListPosition = null;
   const name = location.hash.replace(/^#\/?/, "").split("/")[0];
   if (name === "depot") depState.selected = DEPOT_BY_ID.has(params[0]) ? params[0] : null;
   else if (params[0] === "model") { depState.model = VAGON_BY_ID.has(params[1]) ? params[1] : null; depState.selected = null; }
   else { depState.selected = null; }
+  if (!previous && depState.selected && route.lastGroup === "depots") {
+    depotListPosition = { y: window.scrollY, hash: depotHash() };
+  }
   renderDepots();
+  if (depState.selected && route.lastGroup === "depots") {
+    const header = document.querySelector("header.top");
+    window.scrollBy(0, $("depot-panel").getBoundingClientRect().top - header.offsetHeight - 16);
+  } else if (previous && !depState.selected) {
+    window.scrollTo(0, depotListPosition?.hash === location.hash ? depotListPosition.y : 0);
+    depotListPosition = null;
+  }
 }
 const depotHash = () => depState.model ? `#/depots/model/${depState.model}` : "#/depots";
 
@@ -285,7 +298,7 @@ function depotPanelHTML(d) {
 
   // блоки, по которым ничего не внесено, не показываем (у ВКМ и участков часто нет ремонта вагонов)
   return `<div class="depot-panel" id="depot-panel">
-    <button class="close" title="Закрыть" onclick="nav(depotHash())">✕</button>
+    <a class="depot-return" href="${depotHash()}">← К списку депо</a>
     <div class="dp-head">
       <div>
         <div class="eyebrow">Депо</div>
@@ -323,6 +336,7 @@ function depotPanelHTML(d) {
       ${dContacts.length ? `<div class="contact-box"><h5>Контакты депо</h5>${contactList(dContacts)}</div>` : ""}
       <div class="contact-box"><h5>Контакты холдинга</h5>${holding ? `<div style="font-weight:700">${esc(holding.short_name || "")} ${holding.website ? siteLink(holding.website) : ""}</div>${contactList(hContacts)}` : `<span class="no-data">—</span>`}</div>
     </div>
+    <a class="depot-return" href="${depotHash()}">← К списку депо</a>
   </div>`;
 }
 
@@ -342,12 +356,11 @@ function renderDepots() {
   if (depState.services.size) applied.push({ k: "Дополнительные услуги", v: [...depState.services].map(id => SERVICE_BY_ID.get(id)), remove: "depState.services.clear(); renderDepots()" });
   const appliedBox = appliedHTML(applied, "depState.railways.clear(); depState.holdings.clear(); depState.repairs.clear(); depState.services.clear(); renderDepots()");
   const sel = depState.selected ? DEPOT_BY_ID.get(depState.selected) : null;
-  // выбрано депо — остальные убираем из таблицы и с карты, чтобы не заслоняли
-  const rows = sel ? [sel] : list.slice().sort((a, b) => (a.railway_id || "").localeCompare(b.railway_id || "") || a.name.localeCompare(b.name, "ru"));
+  const rows = sel ? [] : list.slice().sort((a, b) => (a.railway_id || "").localeCompare(b.railway_id || "") || a.name.localeCompare(b.name, "ru"));
 
   $("view-depots").innerHTML = bandHTML("Ремонтные депо") + `<div class="wrap wide">
     ${crumbsHTML([["Главная", "#/"], ["Ремонтные депо", (v || sel) ? "#/depots" : null], ...(sel ? [[sel.name, null]] : v ? [["модель " + v.model, null]] : [])])}
-    <div class="layout-3 wide${appliedBox ? " has-right" : ""}">
+    <div class="layout-3 wide${appliedBox ? " has-right" : " no-right"}${sel ? " depot-open" : ""}">
       <aside class="sticky-side">
         <div class="panel"><div class="panel-title center">Поиск депо по<br>модели вагона</div>
           <label class="field-label" for="si-depmodel">Модель вагона</label>
@@ -355,6 +368,11 @@ function renderDepots() {
           ${suggestInputHTML("depmodel", "например, 12-196-02")}
           ${v ? `<p class="caption" style="font-size:12px;margin-top:10px">${depotsForVagon(v).mode === "direct" ? (depotsForVagon(v).depots.size ? "Депо, авторизованные на ремонт этой модели." : "Модель ремонтируется по авторизации — авторизованных депо пока нет.") : `Депо с компетенцией по роду «${esc(kindName(v) || TYPE_META[v.typeId].name)}».`} <a href="#/vagon/${v.id}">Карточка модели</a></p>` : ""}
         </div>
+        ${sel ? `<div class="panel depot-choice">
+          <div class="eyebrow">Выбранное депо</div>
+          <strong>${esc(sel.name)}</strong>
+          <a class="depot-return" href="${depotHash()}">← К списку депо</a>
+        </div>` : ""}
         ${appliedBox ? `<div class="applied-left">${appliedBox}</div>` : ""}
       </aside>
       <div>
@@ -367,21 +385,18 @@ function renderDepots() {
         </div>
         ${depotMapHTML()}
       </div>
-      <aside class="sticky-side rail-right">${appliedBox}</aside>
+      ${appliedBox ? `<aside class="sticky-side rail-right">${appliedBox}</aside>` : ""}
+      ${sel ? depotPanelHTML(sel) : `
       <div class="span-cr">
         <div class="depot-count">${list.length === DATA.depots.length ? `всего добавлено: <b>${pl(list.length, "депо", "депо", "депо")}</b>` : `найдено: <b>${pl(list.length, "депо", "депо", "депо")}</b>`}</div>
-        <div class="depot-split${sel ? " with-panel" : " single"}">
           <div class="depot-table-wrap"><table class="depot-table">
             <thead><tr><th>Дорога</th><th>Холдинг</th><th>Депо</th><th></th></tr></thead>
-            <tbody>${rows.map(d => `<tr class="${d.id === depState.selected ? "sel" : ""}" onclick="nav('${d.id === depState.selected ? depotHash() : "#/depot/" + d.id}')">
+            <tbody>${rows.map(d => `<tr onclick="nav('#/depot/${d.id}')">
               <td>${esc(RAILWAY_BY_ID.get(d.railway_id) || "—")}</td><td>${esc(HOLDING_BY_ID.get(d.holding_id)?.short_name || "—")}</td>
-              <td class="name">${esc(d.name)}${stampOff(d) ? ` <span class="stamp-off" title="Клеймо ${esc(d.stamp_status.toLowerCase())}о (реестр РС ФЖТ)">клеймо ${esc(d.stamp_status.toLowerCase())}о</span>` : ""}</td><td class="more">${d.id === depState.selected ? "✕" : "подробнее"}</td></tr>`).join("") || `<tr><td colspan="4" class="empty-state">Нет депо с такими параметрами</td></tr>`}</tbody>
+              <td class="name">${esc(d.name)}${stampOff(d) ? ` <span class="stamp-off" title="Клеймо ${esc(d.stamp_status.toLowerCase())}о (реестр РС ФЖТ)">клеймо ${esc(d.stamp_status.toLowerCase())}о</span>` : ""}</td><td class="more">подробнее</td></tr>`).join("") || `<tr><td colspan="4" class="empty-state">Нет депо с такими параметрами</td></tr>`}</tbody>
           </table></div>
-          ${sel ? depotPanelHTML(sel) : ""}
-        </div>
-      </div>
+      </div>`}
     </div>
   </div>`;
   wireDepotMap(sel ? new Set([sel.id]) : visible);
-  if (sel && route.lastGroup === "depots") $("depot-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }

@@ -163,6 +163,7 @@ const FIELD_ORDER = Object.keys(FIELD_LABELS);
    ============================================================ */
 // имена, а не ссылки: функции страниц объявлены в js/*.js, которые грузятся после этого файла
 const VIEWS = {
+  account: "renderAccount",
   protocols: "renderProtocols",
   "": "renderHub", catalog: "renderCatalogRoute", vagon: "renderVagon", mfrs: "renderMfrs", mfr: "renderMfr", cargo: "renderCargoPage",
   depots: "renderDepotsRoute", depot: "renderDepotsRoute", parts: "renderPartsRoute", compare: "renderCompare",
@@ -195,6 +196,7 @@ function route() {
   route.lastFilterSection = fsec;
   window[VIEWS[name]](parts.slice(1));
   updateCompareTray();
+  accountHeader();
   if (!keepScroll) window.scrollTo(0, 0);
   route.lastName = name;
   route.lastGroup = group;

@@ -10,7 +10,7 @@ const mfrPageId = id => id;
 const mfrFamily = id => [id, ...DATA.manufacturers.filter(m => m.parent_id === id).map(m => m.id)];
 const mfrVagons = id => { const fam = new Set(mfrFamily(id)); return VAGONS.filter(v => fam.has(v.mfrId)); };
 function mfrLogoHTML(m, cls = "") {
-  if (m.logo) return `<div class="mfr-logo img ${m.logoPlate === "dark" ? "dark" : ""} ${cls}"><img src="${esc(m.logo)}" alt="${esc(m.short_name || m.full_name)}"></div>`;
+  if (m.logo) return `<div data-brand="${esc(m.id)}" class="mfr-logo img ${m.logoPlate === "dark" ? "dark" : ""} ${cls}"><img src="${esc(m.logo)}" alt="${esc(m.short_name || m.full_name)}"></div>`;
   // логотипа нет (db/sources/logos -> build_logos.py) — фирменная плашка с кратким названием
   const label = (m.short_name || m.full_name).replace(/^(НПК|АО|ООО|ПАО)\s+/i, "");
   return `<div class="mfr-logo ${cls}" title="Логотип не загружен — показано краткое название">${esc(label)}</div>`;

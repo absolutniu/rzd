@@ -36,6 +36,13 @@
 </head>
 <body>
 <div id="app">
+  <!-- Белые элементы знаков на прозрачном фоне делаем графитовыми.
+       Сине-зелёные элементы НТР имеют почти нулевой красный канал. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><filter id="mfr-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix values=".26 0 0 0 0  -.68 1 0 0 0  -.65 0 1 0 0  0 0 0 1 0"/>
+    </filter></defs>
+  </svg>
   <header class="top">
     <div class="top-inner">
       <a class="brand" href="#/" title="На главную">
@@ -53,11 +60,16 @@
         <a href="#/nearest" id="nav-nearest">Ближайшее депо</a>
         <a href="#/compare" id="nav-compare" class="small">Сравнение <span class="badge" id="compare-badge">0</span></a>
       </nav>
+      <div class="account-links">
+        <a href="#/account/alerts" aria-label="Уведомления о сертификатах" title="Уведомления о сертификатах"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 6 2 7H3c0-1 2-2 2-7M10 20q2 3 4 0"/></svg><b id="alert-count" hidden></b></a>
+        <a href="#/account" title="Личный кабинет" aria-label="Личный кабинет"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M5 19q7-9 14 0"/></svg><span id="account-name">Кабинет</span></a>
+      </div>
     </div>
   </header>
 
   <main>
     <section id="view-hub" class="view"></section>
+    <section id="view-account" class="view"></section>
     <section id="view-catalog" class="view"></section>
     <section id="view-vagon" class="view"></section>
     <section id="view-mfrs" class="view"></section>
@@ -100,6 +112,7 @@
 <script src="js/depots.js"></script>
 <script src="js/parts.js"></script>
 <script src="js/compare.js"></script>
+<script src="js/account.js"></script>
 <script src="js/misc.js"></script>
 </body>
 </html>

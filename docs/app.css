@@ -679,7 +679,7 @@ table.depot-table td.more { color: var(--ink-faint); text-align: right; white-sp
   table.depot-table th:last-child, table.depot-table td.more { display: none; }
   table.depot-table td { overflow-wrap: anywhere; hyphens: auto; }
 }
-.depot-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }
+.depot-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); margin-top: 24px; min-width: 0; overflow-wrap: anywhere; }
 .dp-head { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; }
 @media (max-width: 520px) { .dp-head { grid-template-columns: 1fr; } }
 .dp-head h2 { font-family: var(--display); font-size: 22px; margin: 4px 0 2px; }
@@ -807,8 +807,6 @@ select.text-input { appearance: none; background-image: linear-gradient(45deg, t
 .c6.vhero { grid-row: span 1; }
 @media (max-width: 1000px) { .c6 { grid-column: span 12; } }
 
-/* При открытии депо боковые панели остаются у карты. */
-.depot-open > .sticky-side { position: static; }
 .depot-choice strong { display: block; margin-top: 6px; overflow-wrap: anywhere; }
 .depot-return { display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent2); }
 .depot-return:hover { text-decoration: underline; }

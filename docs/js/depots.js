@@ -360,7 +360,7 @@ function renderDepots() {
 
   $("view-depots").innerHTML = bandHTML("Ремонтные депо") + `<div class="wrap wide">
     ${crumbsHTML([["Главная", "#/"], ["Ремонтные депо", (v || sel) ? "#/depots" : null], ...(sel ? [[sel.name, null]] : v ? [["модель " + v.model, null]] : [])])}
-    <div class="layout-3 wide${appliedBox ? " has-right" : " no-right"}${sel ? " depot-open" : ""}">
+    <div class="layout-3 wide${appliedBox ? " has-right" : " no-right"}">
       <aside class="sticky-side">
         <div class="panel"><div class="panel-title center">Поиск депо по<br>модели вагона</div>
           <label class="field-label" for="si-depmodel">Модель вагона</label>
@@ -384,9 +384,10 @@ function renderDepots() {
           ${ddHTML("dep-sv", multi("Дополнительные услуги", DATA.depotServices.map(s => ({ value: s.id, label: s.name, count: DATA.depots.filter(d => depotServices(d.id).some(l => l.service_id === s.id)).length })), "services"))}
         </div>
         ${depotMapHTML()}
+        ${sel ? depotPanelHTML(sel) : ""}
       </div>
       ${appliedBox ? `<aside class="sticky-side rail-right">${appliedBox}</aside>` : ""}
-      ${sel ? depotPanelHTML(sel) : `
+      ${sel ? "" : `
       <div class="span-cr">
         <div class="depot-count">${list.length === DATA.depots.length ? `всего добавлено: <b>${pl(list.length, "депо", "депо", "депо")}</b>` : `найдено: <b>${pl(list.length, "депо", "депо", "депо")}</b>`}</div>
           <div class="depot-table-wrap"><table class="depot-table">

@@ -227,6 +227,7 @@ function renderKvh(v, data) {
   const flt = KVH_FILTERS.find(f => f[0] === kvhState.filter) || KVH_FILTERS[0];
   const list = ev.filter(flt[2]);
   const shown = kvhState.all ? list : list.slice(0, 8);
+  const remaining = list.length - shown.length;
   let lastYear = null;
   const evHTML = shown.map(e => {
     const yr = e.year !== lastYear ? `<div class="kvh-year">${e.year || "—"}</div>` : "";
@@ -261,7 +262,7 @@ function renderKvh(v, data) {
     <div class="kvh-sub" style="margin-top:22px">Решения Комиссии вагонного хозяйства — от новых к старым</div>
     <div class="kvh-filters">${KVH_FILTERS.map(([id, label, fn]) => { const n = ev.filter(fn).length; return n || id === "all" ? `<button class="chip-btn${kvhState.filter === id ? " on" : ""}${id === "no" ? " red" : ""}" onclick="kvhState.filter='${id}'; kvhState.all=false; renderKvh(VAGON_BY_ID.get('${v.id}'), KVH)">${label} <span>${n}</span></button>` : ""; }).join("")}</div>
     <div class="kvh-line">${evHTML || `<p class="no-data">нет решений этого вида</p>`}</div>
-    ${list.length > shown.length ? `<button class="more-link" onclick="kvhState.all=true; renderKvh(VAGON_BY_ID.get('${v.id}'), KVH)">показать всю историю (${list.length})</button>` : ""}`;
+    ${remaining > 0 ? `<button class="more-link" onclick="kvhState.all=true; renderKvh(VAGON_BY_ID.get('${v.id}'), KVH)">показать ещё ${pl(remaining, "решение", "решения", "решений")}</button>` : ""}`;
 }
 
 /* ---------- Карточка вагона по СМГР: #/smgr/W001 — подраздел в подготовке (заработает после дополнения
